@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "startedUtc": "2026-12-03T14:46:01.2233126Z",
+  "finishedUtc": "2026-12-03T14:46:21.2293385Z",
+  "module": "ingest",
+  "sourceInputs": [
+    "pom.xml",
+    "src/",
+    "examples/"
+  ],
+  "dirtyInputs": false,
+  "build": "mvn clean verify",
+  "jdk": "21.0.13",
+  "maven": "3.9.12",
+  "springBoot": "4.0.3",
+  "dependencyRepository": "Maven 共享依赖缓存",
+  "tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    "snapshotAndPatchUseUtcWithoutChangingOperatingDay",
+    "externalDeclarationsAreNeverResolved",
+    "examplesConformToThePublishedSimulationSchema",
+    "unknownFieldsMissingTimezoneAndRepeatedElementsDoNotBecomeFlights",
+    "reviewsRequireAnIdentifiedLocalFlightAndConsistentAirport"
+  ],
+  "artifact": "ingest-2.0.0.jar",
+  "bytes": 28585602,
+  "sha256": "e902f67b8d1de9cff865372e131bc51df46189577048044f40347a45ae09041c"
+}

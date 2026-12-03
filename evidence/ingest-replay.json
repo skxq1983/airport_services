@@ -1,0 +1,113 @@
+{
+  "flightId": "ING-dfa2dd7711ca",
+  "checks": 10,
+  "steps": [
+    {
+      "name": "initial snapshot",
+      "status": 201,
+      "result": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": 1,
+        "eventId": "6b6850eb-5a5e-4052-8879-1e9e0eb98e34"
+      }
+    },
+    {
+      "name": "exact retransmission",
+      "status": 200,
+      "result": {
+        "disposition": "APPLIED",
+        "duplicate": true,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": 1,
+        "eventId": "6b6850eb-5a5e-4052-8879-1e9e0eb98e34"
+      }
+    },
+    {
+      "name": "same message key with changed bytes",
+      "status": 409,
+      "result": {
+        "disposition": "CONFLICT",
+        "duplicate": false,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": null,
+        "eventId": null
+      }
+    },
+    {
+      "name": "delta before predecessor",
+      "status": 202,
+      "result": {
+        "disposition": "WAITING",
+        "duplicate": false,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": null,
+        "eventId": null
+      }
+    },
+    {
+      "name": "missing predecessor",
+      "status": 201,
+      "result": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": 2,
+        "eventId": "a755bf9f-de1a-4a41-b5cb-cef7de3004a3"
+      }
+    },
+    {
+      "name": "held delta now committed",
+      "status": 200,
+      "result": {
+        "disposition": "APPLIED",
+        "duplicate": true,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": 3,
+        "eventId": "35d1f019-211f-44bf-b197-60b356540bcb"
+      }
+    },
+    {
+      "name": "stale event",
+      "status": 200,
+      "result": {
+        "disposition": "STALE",
+        "duplicate": false,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": 3,
+        "eventId": null
+      }
+    },
+    {
+      "name": "unchanged higher version",
+      "status": 200,
+      "result": {
+        "disposition": "UNCHANGED",
+        "duplicate": false,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": 3,
+        "eventId": null
+      }
+    },
+    {
+      "name": "unsupported status",
+      "status": 422,
+      "result": {
+        "reason": "模拟协议校验失败：Status",
+        "error": "INVALID_XML"
+      }
+    },
+    {
+      "name": "cancellation",
+      "status": 201,
+      "result": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "ING-dfa2dd7711ca",
+        "legRevision": 4,
+        "eventId": "e8dddc45-85b3-4c69-b914-ba95658e5e70"
+      }
+    }
+  ]
+}

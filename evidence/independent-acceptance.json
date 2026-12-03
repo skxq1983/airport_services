@@ -1,0 +1,391 @@
+{
+  "run": "D018730",
+  "scope": "本次模拟机场数据，仅调度员确认前及确认动作；FR-07现场操作属于后续阶段",
+  "checks": [
+    {
+      "id": "FR-01",
+      "result": "PASS",
+      "case": "同一模拟航班重报，两次回执指向同一事件，只生成一项保障任务",
+      "evidence": {
+        "eventId": "a44efb30-5908-40b0-9d92-c8a934dece6d",
+        "leg": "SIM-D018730-BASE",
+        "appliedRevision": 1,
+        "taskCount": 1
+      }
+    },
+    {
+      "id": "FR-02",
+      "result": "PASS",
+      "case": "按模拟规则生成装载岗位、30分钟作业窗和一个名额",
+      "evidence": {
+        "ruleVersion": 1,
+        "start": "2026-12-03T10:00:00Z",
+        "end": "2026-12-03T10:30:00Z",
+        "slot": "SIM-D018730-BASE:GROUND:LOAD:1"
+      }
+    },
+    {
+      "id": "FR-03",
+      "result": "PASS",
+      "case": "两名在岗适格人员按空闲时长排序，缺少岗位资格的P03排除",
+      "evidence": [
+        {
+          "personId": "P01",
+          "personName": "李明",
+          "eligible": true,
+          "reason": "在岗、资格、前后占用和双向转场均满足",
+          "idleMinutes": 600
+        },
+        {
+          "personId": "P02",
+          "personName": "周宁",
+          "eligible": true,
+          "reason": "在岗、资格、前后占用和双向转场均满足",
+          "idleMinutes": 240
+        },
+        {
+          "personId": "P03",
+          "personName": "陈平",
+          "eligible": false,
+          "reason": "岗位资格未覆盖作业时段",
+          "idleMinutes": null
+        }
+      ]
+    },
+    {
+      "id": "FR-07",
+      "result": "BOUNDARY_PASS",
+      "case": "调度员确认后立即生效，无需保障人员本人另行操作",
+      "evidence": {
+        "slotId": "SIM-D018730-BASE:GROUND:LOAD:1",
+        "slotVersion": 2,
+        "personId": "P01",
+        "operatorId": "dispatcher",
+        "confirmedAt": "2026-12-03T14:48:11Z",
+        "decisionId": "71d9c1e8-6578-4b44-9da6-22f8d82127ea"
+      }
+    },
+    {
+      "id": "FR-04",
+      "result": "PASS",
+      "case": "09:20插单晚到5分钟拒绝；09:15插单恰好到位成功；前后逐字段比对原分工",
+      "evidence": {
+        "before": {
+          "slot": {
+            "slotId": "SIM-D018730-BASE:GROUND:LOAD:1",
+            "slotVersion": 2,
+            "personId": "P01",
+            "operatorId": "dispatcher",
+            "confirmedAt": "2026-12-03T14:48:11Z",
+            "decisionId": "71d9c1e8-6578-4b44-9da6-22f8d82127ea"
+          },
+          "assigned": 1,
+          "missing": 0,
+          "history": [
+            {
+              "decisionId": "71d9c1e8-6578-4b44-9da6-22f8d82127ea",
+              "slotId": "SIM-D018730-BASE:GROUND:LOAD:1",
+              "taskId": "SIM-D018730-BASE:GROUND",
+              "shiftId": "2026-12-03",
+              "flightNo": "MU3283",
+              "roleId": "LOAD",
+              "oldPersonId": null,
+              "personId": "P01",
+              "personName": "李明",
+              "operatorId": "dispatcher",
+              "decidedAt": "2026-12-03T14:48:11Z",
+              "reason": "模拟班次调度复核",
+              "action": "CONFIRM"
+            }
+          ]
+        },
+        "afterRejected": {
+          "slot": {
+            "slotId": "SIM-D018730-BASE:GROUND:LOAD:1",
+            "slotVersion": 2,
+            "personId": "P01",
+            "operatorId": "dispatcher",
+            "confirmedAt": "2026-12-03T14:48:11Z",
+            "decisionId": "71d9c1e8-6578-4b44-9da6-22f8d82127ea"
+          },
+          "assigned": 1,
+          "missing": 0,
+          "history": [
+            {
+              "decisionId": "71d9c1e8-6578-4b44-9da6-22f8d82127ea",
+              "slotId": "SIM-D018730-BASE:GROUND:LOAD:1",
+              "taskId": "SIM-D018730-BASE:GROUND",
+              "shiftId": "2026-12-03",
+              "flightNo": "MU3283",
+              "roleId": "LOAD",
+              "oldPersonId": null,
+              "personId": "P01",
+              "personName": "李明",
+              "operatorId": "dispatcher",
+              "decidedAt": "2026-12-03T14:48:11Z",
+              "reason": "模拟班次调度复核",
+              "action": "CONFIRM"
+            }
+          ]
+        },
+        "afterAccepted": {
+          "slot": {
+            "slotId": "SIM-D018730-BASE:GROUND:LOAD:1",
+            "slotVersion": 2,
+            "personId": "P01",
+            "operatorId": "dispatcher",
+            "confirmedAt": "2026-12-03T14:48:11Z",
+            "decisionId": "71d9c1e8-6578-4b44-9da6-22f8d82127ea"
+          },
+          "assigned": 1,
+          "missing": 0,
+          "history": [
+            {
+              "decisionId": "71d9c1e8-6578-4b44-9da6-22f8d82127ea",
+              "slotId": "SIM-D018730-BASE:GROUND:LOAD:1",
+              "taskId": "SIM-D018730-BASE:GROUND",
+              "shiftId": "2026-12-03",
+              "flightNo": "MU3283",
+              "roleId": "LOAD",
+              "oldPersonId": null,
+              "personId": "P01",
+              "personName": "李明",
+              "operatorId": "dispatcher",
+              "decidedAt": "2026-12-03T14:48:11Z",
+              "reason": "模拟班次调度复核",
+              "action": "CONFIRM"
+            }
+          ]
+        },
+        "rejection": {
+          "error": "插单将使已确认后项 SIM-D018730-BASE:GROUND 晚到 5 分钟",
+          "message": "插单将使已确认后项 SIM-D018730-BASE:GROUND 晚到 5 分钟"
+        },
+        "edge": {
+          "decisionId": "b0b32e02-08c3-4958-9e11-0feead29a3c9",
+          "status": "CONFIRMED",
+          "taskVersion": 1,
+          "confirmedAt": "2026-12-03T14:48:13.189378Z",
+          "personId": "P01",
+          "operatorId": "dispatcher",
+          "slotVersion": 2,
+          "slotId": "SIM-D018730-EDGE:GROUND:LOAD:1"
+        }
+      }
+    },
+    {
+      "id": "FR-05",
+      "result": "PASS",
+      "case": "只读账号拒绝、重复确认回原回执、并发定派单胜、换派留旧人",
+      "evidence": {
+        "race": [
+          200,
+          409
+        ],
+        "old": "P01",
+        "new": "P02",
+        "replacement": {
+          "decisionId": "799475e8-9409-47b5-bf2a-ca538593dfea",
+          "status": "CONFIRMED",
+          "taskVersion": 1,
+          "confirmedAt": "2026-12-03T14:48:13.916047Z",
+          "personId": "P02",
+          "operatorId": "dispatcher",
+          "slotVersion": 3,
+          "slotId": "SIM-D018730-FLEX:GROUND:LOAD:1"
+        }
+      }
+    },
+    {
+      "id": "FR-06",
+      "result": "PASS",
+      "case": "岗位应派、已派和缺额并列，缺额可落实跟办人与复查时刻",
+      "evidence": {
+        "slot": "SIM-D018730-LATE:GROUND:LOAD:1",
+        "dueAt": "2026-12-03T09:10:00Z",
+        "owner": "dispatcher"
+      }
+    },
+    {
+      "id": "FR-08",
+      "result": "PASS",
+      "case": "改时后仍可行的分工沿用，其他航班的确认记录不变",
+      "evidence": {
+        "revision": 2,
+        "start": "2026-12-03T13:15:00Z",
+        "decision": "799475e8-9409-47b5-bf2a-ca538593dfea"
+      }
+    },
+    {
+      "id": "FR-09",
+      "result": "PASS",
+      "case": "已确认任务换机位后复核到位条件，记录新位置",
+      "evidence": {
+        "stand": "A03",
+        "revision": 3,
+        "assigned": 1
+      }
+    },
+    {
+      "id": "FR-10",
+      "result": "PASS",
+      "case": "缺勤释放受影响名额；返岗只恢复候选资格，当前分工仍待确认",
+      "evidence": {
+        "person": "P02",
+        "missing": 1
+      }
+    },
+    {
+      "id": "FR-11",
+      "result": "PASS",
+      "case": "撤销航班释放其名额并保留确认、撤销记录",
+      "evidence": {
+        "slot": "SIM-D018730-EDGE:GROUND:LOAD:1",
+        "actions": [
+          "CANCEL",
+          "CONFIRM"
+        ]
+      }
+    },
+    {
+      "id": "FR-12",
+      "result": "PASS",
+      "case": "缺额移交申请后仍由原调度员负责，接班调度员确认才转移",
+      "evidence": {
+        "slot": "SIM-D018730-LATE:GROUND:LOAD:1",
+        "fromOperator": "dispatcher",
+        "toOperator": "relief"
+      }
+    },
+    {
+      "id": "FR-13",
+      "result": "PASS",
+      "case": "按班清点四项作业：一项撤销，三项有效，应派3、已派1、缺2",
+      "evidence": {
+        "expected": {
+          "required": 3,
+          "assigned": 1,
+          "missing": 2
+        },
+        "actual": {
+          "shiftId": "2026-12-03",
+          "byRole": [
+            {
+              "roleId": "LOAD",
+              "required": 3,
+              "assigned": 1,
+              "missing": 2
+            }
+          ],
+          "taskCount": 4,
+          "cancelled": 1,
+          "assigned": 1,
+          "required": 3,
+          "missing": 2
+        }
+      }
+    }
+  ],
+  "ingress": [
+    {
+      "flight": "SIM-D018730-BASE",
+      "message": "SIM-D018730-BASE-1",
+      "receipt": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "SIM-D018730-BASE",
+        "legRevision": 1,
+        "eventId": "a44efb30-5908-40b0-9d92-c8a934dece6d"
+      }
+    },
+    {
+      "flight": "SIM-D018730-BASE",
+      "message": "SIM-D018730-BASE-1",
+      "receipt": {
+        "disposition": "APPLIED",
+        "duplicate": true,
+        "flightId": "SIM-D018730-BASE",
+        "legRevision": 1,
+        "eventId": "a44efb30-5908-40b0-9d92-c8a934dece6d"
+      }
+    },
+    {
+      "flight": "SIM-D018730-LATE",
+      "message": "SIM-D018730-LATE-1",
+      "receipt": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "SIM-D018730-LATE",
+        "legRevision": 1,
+        "eventId": "cd83b4a3-cf30-48c8-bc3a-e02a3e6660ca"
+      }
+    },
+    {
+      "flight": "SIM-D018730-EDGE",
+      "message": "SIM-D018730-EDGE-1",
+      "receipt": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "SIM-D018730-EDGE",
+        "legRevision": 1,
+        "eventId": "d5272f90-b3c1-4090-b2f2-c08f0c28586a"
+      }
+    },
+    {
+      "flight": "SIM-D018730-FLEX",
+      "message": "SIM-D018730-FLEX-1",
+      "receipt": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "SIM-D018730-FLEX",
+        "legRevision": 1,
+        "eventId": "2b313bef-8450-4103-9010-3b5e4b0c7ee4"
+      }
+    },
+    {
+      "flight": "SIM-D018730-FLEX",
+      "message": "SIM-D018730-FLEX-2",
+      "receipt": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "SIM-D018730-FLEX",
+        "legRevision": 2,
+        "eventId": "0848d3b4-da64-4018-8971-41a716a7a3ee"
+      }
+    },
+    {
+      "flight": "SIM-D018730-FLEX",
+      "message": "SIM-D018730-FLEX-3",
+      "receipt": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "SIM-D018730-FLEX",
+        "legRevision": 3,
+        "eventId": "639a357b-23e4-4197-934a-81e5d00364ea"
+      }
+    },
+    {
+      "flight": "SIM-D018730-EDGE",
+      "message": "SIM-D018730-EDGE-2",
+      "receipt": {
+        "disposition": "APPLIED",
+        "duplicate": false,
+        "flightId": "SIM-D018730-EDGE",
+        "legRevision": 2,
+        "eventId": "bfd13e2d-7fb5-42ee-917a-f7fa70f177d6"
+      }
+    }
+  ],
+  "decisions": {
+    "original": {
+      "decisionId": "71d9c1e8-6578-4b44-9da6-22f8d82127ea",
+      "status": "CONFIRMED",
+      "taskVersion": 1,
+      "confirmedAt": "2026-12-03T14:48:11.932977Z",
+      "personId": "P01",
+      "operatorId": "dispatcher",
+      "slotVersion": 2,
+      "slotId": "SIM-D018730-BASE:GROUND:LOAD:1"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:airport:acdm:simulation:1"
+           xmlns:sim="urn:airport:acdm:simulation:1" elementFormDefault="qualified">
+  <xs:annotation><xs:documentation>模拟交换结构。快照的必需字段、增量修改及带时区的微秒时刻由解析器进一步校验。</xs:documentation></xs:annotation>
+  <xs:simpleType name="messageKey"><xs:restriction base="xs:string"><xs:pattern value="[A-Za-z0-9_.:\-]{1,96}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="legKey"><xs:restriction base="xs:string"><xs:pattern value="[A-Za-z0-9_.:\-]{1,64}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="mode"><xs:restriction base="xs:string"><xs:enumeration value="PATCH"/><xs:enumeration value="SNAPSHOT"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="direction"><xs:restriction base="xs:string"><xs:enumeration value="ARR"/><xs:enumeration value="DEP"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="status"><xs:restriction base="xs:string"><xs:enumeration value="SCHEDULED"/><xs:enumeration value="DELAYED"/><xs:enumeration value="CANCELLED"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="empty"><xs:restriction base="xs:string"><xs:length value="0"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="estimate"><xs:union memberTypes="xs:dateTime sim:empty"/></xs:simpleType>
+  <xs:element name="FlightDynamic">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="Airport" type="xs:string" minOccurs="0"/>
+        <xs:element name="FlightNo" type="xs:string" minOccurs="0"/>
+        <xs:element name="Direction" type="sim:direction" minOccurs="0"/>
+        <xs:element name="OperationDate" type="xs:date" minOccurs="0"/>
+        <xs:element name="Stand" type="xs:string" minOccurs="0"/>
+        <xs:element name="ScheduledAt" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="EstimatedAt" type="sim:estimate" minOccurs="0"/>
+        <xs:element name="Status" type="sim:status" minOccurs="0"/>
+      </xs:all>
+      <xs:attribute name="messageId" type="sim:messageKey" use="required"/>
+      <xs:attribute name="flightId" type="sim:legKey" use="required"/>
+      <xs:attribute name="sourceVersion" type="xs:positiveInteger" use="required"/>
+      <xs:attribute name="mode" type="sim:mode" default="SNAPSHOT"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

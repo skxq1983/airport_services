@@ -1,0 +1,61 @@
+{
+  "outcome": "PASS",
+  "flightId": "BROWSER",
+  "flightNo": "MU8930",
+  "steps": [
+    {
+      "name": "提交模拟航班",
+      "at": "2026-12-03T14:43:53.476Z",
+      "flightId": "BROWSER",
+      "eventId": "46db603d-f18b-410d-9dd1-e8920d6e0e0d",
+      "legRevision": 1,
+      "duplicate": false
+    },
+    {
+      "name": "网页登录",
+      "at": "2026-12-03T14:43:58.338Z",
+      "browser": "Edg/158.0.4370.45"
+    },
+    {
+      "name": "航班动态与引擎消费位点",
+      "at": "2026-12-03T14:43:58.519Z",
+      "acceptedRevision": 1,
+      "appliedRevision": 1
+    },
+    {
+      "name": "选择保障任务与名额",
+      "at": "2026-12-03T14:43:58.882Z",
+      "taskId": "BROWSER:GROUND",
+      "slotId": "BROWSER:GROUND:LOAD:1"
+    },
+    {
+      "name": "选人并提交正式分工",
+      "at": "2026-12-03T14:43:59.448Z",
+      "personId": "P02",
+      "replacedEarlierTestAssignment": false
+    },
+    {
+      "name": "整页刷新核对有效分工",
+      "at": "2026-12-03T14:44:00.403Z",
+      "taskId": "BROWSER:GROUND",
+      "assigned": 1,
+      "required": 1,
+      "operatorMatched": true
+    },
+    {
+      "name": "核对正式决定历史",
+      "at": "2026-12-03T14:44:00.496Z",
+      "flightNo": "MU8930",
+      "personId": "P02",
+      "reasonMatched": true,
+      "operatorMatched": true
+    },
+    {
+      "name": "核对本站待辨认报文",
+      "at": "2026-12-03T14:44:00.576Z",
+      "flightId": "SIM-REVIEW-6877E14E7768",
+      "disposition": "待辨认",
+      "reviewFieldsVisible": true
+    }
+  ]
+}

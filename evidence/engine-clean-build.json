@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "module": "engine",
+  "method": "Maven 3.9.12 clean verify; JDK 21.0.13; separate initially empty directory; dependency cache previously populated, offline Maven execution",
+  "copiedInputs": 16,
+  "inputFolders": [
+    "src",
+    "db"
+  ],
+  "inputFiles": [
+    "pom.xml",
+    "README.md"
+  ],
+  "inputMatch": "All copied files match the release source byte-for-byte",
+  "buildFinished": "2026-12-03T22:45:47+08:00",
+  "elapsed": "13.231 s",
+  "jar": "target/engine-2.0.0.jar",
+  "bytes": 28594591,
+  "sha256": "2cb858982e251f600c01ccad5c4b2ed784934a0413568b7d7d5978be59052e6b",
+  "runtimeEntryPoint": "cn.airport.engine.EngineApplication",
+  "zipCRC": "PASS",
+  "compiledEntriesMatchingRunningJar": 12,
+  "nestedLibrariesMatchingRunningJar": 58,
+  "verificationBoundary": "RecoveryProbe compiled in test scope. Maven did not run it as a JUnit test. Live case and transaction evidence are recorded separately."
+}

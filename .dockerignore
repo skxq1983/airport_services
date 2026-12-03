@@ -1,0 +1,10 @@
+**/target
+**/node_modules
+**/.build
+**/.pnpm-store
+**/__pycache__
+.env
+evidence/
+docs/
+dist/
+.git/

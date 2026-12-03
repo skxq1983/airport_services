@@ -1,0 +1,87 @@
+version: "3.8"
+x-db-env: &db-env
+  JDBC_URL: "jdbc:mysql://mysql:3306/airport?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&allowPublicKeyRetrieval=true&sslMode=PREFERRED"
+x-mq-env: &mq-env
+  RABBIT_HOST: rabbit
+  RABBIT_PORT: 5672
+  RABBIT_USER: ${RABBIT_USER:?run configure.py}
+  RABBIT_PASSWORD: ${RABBIT_PASSWORD:?run configure.py}
+services:
+  mysql:
+    image: mysql:8.4.8
+    environment:
+      MYSQL_DATABASE: airport
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run configure.py}
+      INGEST_DB_PASSWORD: ${INGEST_DB_PASSWORD:?run configure.py}
+      ENGINE_DB_PASSWORD: ${ENGINE_DB_PASSWORD:?run configure.py}
+      WEB_DB_PASSWORD: ${WEB_DB_PASSWORD:?run configure.py}
+      DEMO_DATA: ${DEMO_DATA:-0}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./ingest/db:/schema/ingest:ro
+      - ./engine/db:/schema/engine:ro
+      - ./ops/mysql-init.sh:/docker-entrypoint-initdb.d/50-airport.sh:ro
+      - ./ops/grants.sql:/schema/grants.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql --protocol=tcp -h 127.0.0.1 -u root airport -Nse 'SELECT COUNT(*) FROM engine_operation' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 45
+    restart: unless-stopped
+  rabbit:
+    image: rabbitmq:4.1.4
+    hostname: rabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBIT_USER:?}
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:?}
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","ping"]
+      interval: 8s
+      timeout: 6s
+      retries: 40
+    restart: unless-stopped
+  ingest:
+    build: {context: ., dockerfile: ops/Service.Dockerfile, args: {SERVICE: ingest}}
+    environment:
+      <<: [*db-env, *mq-env]
+      DB_USER: ingest_svc
+      DB_PASSWORD: ${INGEST_DB_PASSWORD:?}
+      INTAKE_TOKEN: ${INTAKE_TOKEN:?}
+    ports: ["127.0.0.1:${INTAKE_PORT:-8081}:8081"]
+    depends_on:
+      mysql: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+    restart: unless-stopped
+  engine:
+    build: {context: ., dockerfile: ops/Service.Dockerfile, args: {SERVICE: engine}}
+    environment:
+      <<: [*db-env, *mq-env]
+      DB_USER: engine_svc
+      DB_PASSWORD: ${ENGINE_DB_PASSWORD:?}
+      ENGINE_TOKEN: ${ENGINE_TOKEN:?}
+    depends_on:
+      mysql: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+    restart: unless-stopped
+  web:
+    build: {context: ., dockerfile: ops/Web.Dockerfile}
+    environment:
+      <<: *db-env
+      DB_USER: web_svc
+      DB_PASSWORD: ${WEB_DB_PASSWORD:?}
+      ENGINE_URL: http://engine:8082
+      ENGINE_TOKEN: ${ENGINE_TOKEN:?}
+      WEB_USER: ${WEB_USER:?}
+      WEB_PASSWORD: ${WEB_PASSWORD:?}
+      WEB_RELIEF_PASSWORD: ${WEB_RELIEF_PASSWORD:?}
+      WEB_VIEWER_PASSWORD: ${WEB_VIEWER_PASSWORD:?}
+    ports: ["127.0.0.1:${WEB_PORT:-8080}:8080"]
+    depends_on:
+      mysql: {condition: service_healthy}
+      engine: {condition: service_started}
+    restart: unless-stopped
+volumes:
+  mysql-data:
+  rabbit-data:

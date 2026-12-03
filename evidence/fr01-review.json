@@ -1,0 +1,166 @@
+{
+  "case": "FR-01 / 已确认分工收到含糊报文及外站冲突",
+  "result": "PASS",
+  "runAt": "2026-12-03T14:44:05.611595+00:00",
+  "originalReceipt": {
+    "disposition": "APPLIED",
+    "duplicate": false,
+    "flightId": "SIM-REVIEW-B19E31DED1D0",
+    "legRevision": 1,
+    "eventId": "5cbbec4e-fbbc-4eb1-8e3d-f138579be51d"
+  },
+  "before": {
+    "flight": {
+      "flightId": "SIM-REVIEW-B19E31DED1D0",
+      "revision": 1,
+      "stand": "A01",
+      "status": "SCHEDULED"
+    },
+    "task": {
+      "taskId": "SIM-REVIEW-B19E31DED1D0:GROUND",
+      "taskVersion": 1,
+      "missing": 0,
+      "assigned": 1,
+      "flightRevision": 1
+    },
+    "slot": {
+      "slotId": "SIM-REVIEW-B19E31DED1D0:GROUND:LOAD:1",
+      "slotVersion": 2,
+      "personId": "P01",
+      "operatorId": "dispatcher",
+      "confirmedAt": "2026-12-03T14:44:05Z",
+      "decisionId": "bcb35b28-ba26-4e3b-9c27-262ae9a2402e"
+    },
+    "history": [
+      {
+        "decisionId": "bcb35b28-ba26-4e3b-9c27-262ae9a2402e",
+        "slotId": "SIM-REVIEW-B19E31DED1D0:GROUND:LOAD:1",
+        "taskId": "SIM-REVIEW-B19E31DED1D0:GROUND",
+        "shiftId": "2026-12-04",
+        "flightNo": "MU9874",
+        "roleId": "LOAD",
+        "oldPersonId": null,
+        "personId": "P01",
+        "personName": "李明",
+        "operatorId": "dispatcher",
+        "decidedAt": "2026-12-03T14:44:05Z",
+        "reason": "待辨认报文保护回归",
+        "action": "CONFIRM"
+      }
+    ]
+  },
+  "sameStationConflict": {
+    "disposition": "CONFLICT",
+    "duplicate": false,
+    "flightId": "SIM-REVIEW-B19E31DED1D0",
+    "legRevision": 1,
+    "eventId": null
+  },
+  "visibleReview": [
+    {
+      "issueId": "R-ba57691a82239eae015e4adc5ccb04573a941566a0ad1bf7c723fb3cc59cd1ce",
+      "flightId": "SIM-REVIEW-B19E31DED1D0",
+      "flightNo": "MU9874",
+      "sourceVersion": 1,
+      "currentSourceVersion": 1,
+      "disposition": "CONFLICT",
+      "reason": "同一源版本出现不同内容，需核实权威动态",
+      "receivedAt": "2026-12-03T14:44:05Z",
+      "verifyFields": "核对航段、源版本和变更内容，请来源方明确正确报文及版本"
+    }
+  ],
+  "after": {
+    "flight": {
+      "flightId": "SIM-REVIEW-B19E31DED1D0",
+      "revision": 1,
+      "stand": "A01",
+      "status": "SCHEDULED"
+    },
+    "task": {
+      "taskId": "SIM-REVIEW-B19E31DED1D0:GROUND",
+      "taskVersion": 1,
+      "missing": 0,
+      "assigned": 1,
+      "flightRevision": 1
+    },
+    "slot": {
+      "slotId": "SIM-REVIEW-B19E31DED1D0:GROUND:LOAD:1",
+      "slotVersion": 2,
+      "personId": "P01",
+      "operatorId": "dispatcher",
+      "confirmedAt": "2026-12-03T14:44:05Z",
+      "decisionId": "bcb35b28-ba26-4e3b-9c27-262ae9a2402e"
+    },
+    "history": [
+      {
+        "decisionId": "bcb35b28-ba26-4e3b-9c27-262ae9a2402e",
+        "slotId": "SIM-REVIEW-B19E31DED1D0:GROUND:LOAD:1",
+        "taskId": "SIM-REVIEW-B19E31DED1D0:GROUND",
+        "shiftId": "2026-12-04",
+        "flightNo": "MU9874",
+        "roleId": "LOAD",
+        "oldPersonId": null,
+        "personId": "P01",
+        "personName": "李明",
+        "operatorId": "dispatcher",
+        "decidedAt": "2026-12-03T14:44:05Z",
+        "reason": "待辨认报文保护回归",
+        "action": "CONFIRM"
+      }
+    ]
+  },
+  "foreignStationConflict": {
+    "disposition": "CONFLICT",
+    "duplicate": false,
+    "flightId": "SIM-REVIEW-B19E31DED1D0",
+    "legRevision": 1,
+    "eventId": null
+  },
+  "visibleCountAfterForeignConflict": 1,
+  "unsequencedReceipt": {
+    "disposition": "WAITING",
+    "duplicate": false,
+    "flightId": "SIM-REVIEW-B19E31DED1D0",
+    "legRevision": null,
+    "eventId": null
+  },
+  "visibleBeforeCleanup": [
+    {
+      "issueId": "R-3a63312d67417587fd911d5b8b2ee4280ca30ba95d5fbf2be265e81429b351d5",
+      "flightId": "SIM-REVIEW-B19E31DED1D0",
+      "flightNo": "MU9874",
+      "sourceVersion": 3,
+      "currentSourceVersion": 1,
+      "disposition": "WAITING",
+      "reason": "缺少该增量所依赖的前一版航班动态",
+      "receivedAt": "2026-12-03T14:44:05Z",
+      "verifyFields": "核对源报文序号与缺失的前序版本，等待按序补发"
+    },
+    {
+      "issueId": "R-ba57691a82239eae015e4adc5ccb04573a941566a0ad1bf7c723fb3cc59cd1ce",
+      "flightId": "SIM-REVIEW-B19E31DED1D0",
+      "flightNo": "MU9874",
+      "sourceVersion": 1,
+      "currentSourceVersion": 1,
+      "disposition": "CONFLICT",
+      "reason": "同一源版本出现不同内容，需核实权威动态",
+      "receivedAt": "2026-12-03T14:44:05Z",
+      "verifyFields": "核对航段、源版本和变更内容，请来源方明确正确报文及版本"
+    }
+  ],
+  "cleanupReceipt": {
+    "disposition": "APPLIED",
+    "duplicate": false,
+    "flightId": "SIM-REVIEW-B19E31DED1D0",
+    "legRevision": 2,
+    "eventId": "25ca1988-5233-4a54-a4c6-1fa82ec822b8"
+  },
+  "accessChecks": {
+    "anonymousQuery": 401,
+    "invalidCursor": 409,
+    "excessivePageSize": 400,
+    "missingOriginMarker": 403,
+    "readOnlyQuery": 200,
+    "readOnlyMutation": 403
+  }
+}

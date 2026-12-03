@@ -1,486 +1,104 @@
 {
-    "release":  "1.1.0",
-    "algorithm":  "SHA-256",
-    "files":  [
-                  {
-                      "path":  "00_接收人请先读.md",
-                      "bytes":  3121,
-                      "sha256":  "ab50af9060ef60d7a86ad03c8135b1fd75cbc69ed97c6f2d0913264956153e91"
-                  },
-                  {
-                      "path":  "admin.cmd",
-                      "bytes":  129,
-                      "sha256":  "4aed9222445006d5a2fcfeb9b0b3f6882cd29ce31102e15a3c91ed4a51e258b6"
-                  },
-                  {
-                      "path":  "app/admin.cjs",
-                      "bytes":  4725,
-                      "sha256":  "bb8521f51ec64f79de18237e6d6932d565f3f2d39411c1b1e0ed7384ff8a4fba"
-                  },
-                  {
-                      "path":  "app/assignment-conditions.cjs",
-                      "bytes":  5302,
-                      "sha256":  "61d13eb6363f0da07f3bf4c0053690f5b29afe06d9e5d29211e55b4a665c8fa6"
-                  },
-                  {
-                      "path":  "app/assignment-http.test.cjs",
-                      "bytes":  8895,
-                      "sha256":  "4df6ee0d9fb69b5735146c225e0ccf97fdd2aa363427ae9224be286d996e11dd"
-                  },
-                  {
-                      "path":  "app/assignment-rules.test.cjs",
-                      "bytes":  9743,
-                      "sha256":  "e67d44646c5d7712ea8c882fea3a951d8cd423a20628e5270ff60212694d2c06"
-                  },
-                  {
-                      "path":  "app/assignment-scenarios.cjs",
-                      "bytes":  22629,
-                      "sha256":  "a8bebd2a967c46bf57c93e84c6f27ed0e2f5b6782e5a3598d8daaaa6630fa1e9"
-                  },
-                  {
-                      "path":  "app/case-scenarios.cjs",
-                      "bytes":  26896,
-                      "sha256":  "917d1920267a568edff0e31e6c742dbca2d96cb1fd04c7eed58fef5a18fad36c"
-                  },
-                  {
-                      "path":  "app/casework.test.cjs",
-                      "bytes":  212,
-                      "sha256":  "35f7e2ad9fbdcbf84fd8c21b88ea12fd3ec63b814baceee55763039365240388"
-                  },
-                  {
-                      "path":  "app/demo.json",
-                      "bytes":  5575,
-                      "sha256":  "3d7e0793c82aadf48e408b0a62868e7aed493e758d279b0c09ae1d0ed76451b9"
-                  },
-                  {
-                      "path":  "app/demo-date.cjs",
-                      "bytes":  1687,
-                      "sha256":  "c4562138f314f4d1b70ee3c2030fbae81407cf6126ea6ecafbc12188b9024d80"
-                  },
-                  {
-                      "path":  "app/demo-date.test.cjs",
-                      "bytes":  3739,
-                      "sha256":  "6562b36fe71fc1625472d6c79a877eed0b879e20b1d0ece314028d0c9ba705fb"
-                  },
-                  {
-                      "path":  "app/deployment.test.cjs",
-                      "bytes":  3720,
-                      "sha256":  "7a319b3f0712127b78ee60c4b0777babe65f6f70ee27862f908d6a040ac92401"
-                  },
-                  {
-                      "path":  "app/domain.cjs",
-                      "bytes":  63618,
-                      "sha256":  "f393974b3454de803a62892d0d0cc1cd2360333f31b1dd2472b1b37a910ee074"
-                  },
-                  {
-                      "path":  "app/domain.test.cjs",
-                      "bytes":  20682,
-                      "sha256":  "7402efc58bba14acac0e9868afa5104c192ec1cef94babb56cc5d005e0a68453"
-                  },
-                  {
-                      "path":  "app/gap-followup.cjs",
-                      "bytes":  6395,
-                      "sha256":  "7bed36f12ba5f70db6ee36f063b4a5bdc2be1ccb1e9542512cc8dd026127819c"
-                  },
-                  {
-                      "path":  "app/handover-coordination.cjs",
-                      "bytes":  5082,
-                      "sha256":  "4f936ffeb819c227f7f9ff2a05eb54482e16808913bf90d5548365bbb8689d77"
-                  },
-                  {
-                      "path":  "app/intake-diff.test.cjs",
-                      "bytes":  10757,
-                      "sha256":  "385207332ea640b61d3d8b8652e65a7ea2f22a722babb62a141eb8313f7021e8"
-                  },
-                  {
-                      "path":  "app/ledger-integration.test.cjs",
-                      "bytes":  10671,
-                      "sha256":  "b51b0a52c0d980160c9e966a8ea0660ea359ba6e1d70ad5baf9516285cdbdd8d"
-                  },
-                  {
-                      "path":  "app/notice-desk.cjs",
-                      "bytes":  8661,
-                      "sha256":  "34246f0ab6ea854a80990d1ee2d982b82fc453ba8dbdc302e55757ed2aa0e439"
-                  },
-                  {
-                      "path":  "app/package.json",
-                      "bytes":  300,
-                      "sha256":  "a022d7f2b712f4522b9b5f9f9b7d8f57b5e56a5c684c23dbef14fb4d2fe2e6a3"
-                  },
-                  {
-                      "path":  "app/performance.cjs",
-                      "bytes":  6424,
-                      "sha256":  "bbce07d64fc2740a396f7815fe963c7e1040d1ec716ffeae3119e2e93db76c4e"
-                  },
-                  {
-                      "path":  "app/public/app.js",
-                      "bytes":  63645,
-                      "sha256":  "d43d0d7edd3e21eb15fda060b9e2e8c9e778b53b6e4aa5dcad9dfed7dd9c2ccc"
-                  },
-                  {
-                      "path":  "app/public/index.html",
-                      "bytes":  1267,
-                      "sha256":  "4631d06086b4f2089c83e1b16c16e77e99a14a1bfd60112f6a9079531b5ebd32"
-                  },
-                  {
-                      "path":  "app/public/review.css",
-                      "bytes":  3596,
-                      "sha256":  "6d8ed4dcceab1461c71c7e53bc6a715947d92fc2a3740a38543e4ac75ab99eef"
-                  },
-                  {
-                      "path":  "app/public/review.html",
-                      "bytes":  3727,
-                      "sha256":  "278f028a0de53a01df29f140d9d848863cf5b43fa6976b0e294ee1fbfc756f72"
-                  },
-                  {
-                      "path":  "app/public/review.js",
-                      "bytes":  11353,
-                      "sha256":  "cb9b211fcdd549282d8bec9f8c05a1255d2cb5eb00fa5b97d1b31597d80ed61b"
-                  },
-                  {
-                      "path":  "app/public/style.css",
-                      "bytes":  11125,
-                      "sha256":  "e6a00c989ac92072eb439fe62347bd2d618ce3427a507d1e85f1718ebbcdb25f"
-                  },
-                  {
-                      "path":  "app/public/workflows.js",
-                      "bytes":  32490,
-                      "sha256":  "06ecbba9a54eae6896d8dfdb4e87a65b3dfd04ccafe822354ce3876e06cd912c"
-                  },
-                  {
-                      "path":  "app/requirements.cjs",
-                      "bytes":  1727,
-                      "sha256":  "d35067769ce550d508314696fa7461272a4bfeb543e51b5d050fa34d6e92d746"
-                  },
-                  {
-                      "path":  "app/review-desk.cjs",
-                      "bytes":  2684,
-                      "sha256":  "714d39b68f0d7151c8208903581f2bb2167201ba9d44e6dba1e3a51843ba44e1"
-                  },
-                  {
-                      "path":  "app/review-desk.test.cjs",
-                      "bytes":  4011,
-                      "sha256":  "ea97112386ddcceb5456b18bf586dc27dc1779f507d89464ed00c58fd5b1b5bd"
-                  },
-                  {
-                      "path":  "app/roster-amendments.cjs",
-                      "bytes":  3780,
-                      "sha256":  "6b837a3635fc8aab58f39cc63ea2b408a96f2acd3962361f61ed05051e12688e"
-                  },
-                  {
-                      "path":  "app/server.cjs",
-                      "bytes":  14611,
-                      "sha256":  "38399eaeaf3918a2fd6ec96c4811a038cb5d6b7c8f28668094b9126c893b8cbb"
-                  },
-                  {
-                      "path":  "app/service.test.cjs",
-                      "bytes":  10040,
-                      "sha256":  "6847de1816dd66eb8c44c6e08f3cdf4bcfbde74be31779fd9a0cfe2de96b01c2"
-                  },
-                  {
-                      "path":  "app/shift-register.cjs",
-                      "bytes":  15072,
-                      "sha256":  "7c54635802825cd45a80150ab4f0ca361eee83430a94d8b24886dc933c05399b"
-                  },
-                  {
-                      "path":  "app/simulate.cjs",
-                      "bytes":  15976,
-                      "sha256":  "263aa2014eaf8f2ad0b851f52230f2e78046342da97224135bd76358a1809e0a"
-                  },
-                  {
-                      "path":  "app/site-input.test.cjs",
-                      "bytes":  8380,
-                      "sha256":  "db58636d6263e160357a4443031ea9a473db3a14461cad2dc7006a49a7e5d818"
-                  },
-                  {
-                      "path":  "app/site-readiness.test.cjs",
-                      "bytes":  2356,
-                      "sha256":  "99a4e0419868ca6f3e79d5940c9e0dc6e751638ec88464bc8990f88b19d5536f"
-                  },
-                  {
-                      "path":  "app/storage.cjs",
-                      "bytes":  15199,
-                      "sha256":  "aa296f20a0938b8edda759b71dc4ee73d7199072d727627089cf99c9a1b4faea"
-                  },
-                  {
-                      "path":  "app/worksite-moves.cjs",
-                      "bytes":  9155,
-                      "sha256":  "5bc6d1aa80f5f5e5fd6e96d7a4365047225602f935de56e20e7f6fec0cec50d1"
-                  },
-                  {
-                      "path":  "check-files.cmd",
-                      "bytes":  102,
-                      "sha256":  "b04f4082977776c637d84533f0e2423fa564ddeb7ad21246f36c2b52c573f6ae"
-                  },
-                  {
-                      "path":  "deployment-defaults.cmd",
-                      "bytes":  242,
-                      "sha256":  "7b49f8c6c68673f51662c3a1b5530c7ac745477009c66abf0961153ff8d27d68"
-                  },
-                  {
-                      "path":  "docs/00_软件交付移交单.docx",
-                      "bytes":  38129,
-                      "sha256":  "09658cfb35842af2479c6230ee7d8e57806b3d265a03ec253d124876728580b3"
-                  },
-                  {
-                      "path":  "docs/01_软件需求规格说明书.docx",
-                      "bytes":  133348,
-                      "sha256":  "0fae03b576aec245345b2e5fa1a4fe905b9e9f854a639ef67a6191fedbc3c6f0"
-                  },
-                  {
-                      "path":  "docs/02_架构设计说明书.docx",
-                      "bytes":  60070,
-                      "sha256":  "4ef7542fc267411efebcf17511211bb9ea73a1382a8de98dcb90274e2083dd46"
-                  },
-                  {
-                      "path":  "docs/03_产品使用说明书.docx",
-                      "bytes":  180570,
-                      "sha256":  "f1e6de9abee17a13060aef26b13525788fe13a11707b70506345dfd701f35ddf"
-                  },
-                  {
-                      "path":  "docs/04_部署运维与二次开发手册.docx",
-                      "bytes":  42062,
-                      "sha256":  "c631ee526873cf63013ad5d8c54d9b669d1591ce7b8116e9a111728080160db1"
-                  },
-                  {
-                      "path":  "docs/05_机场接入与现场验收清单.docx",
-                      "bytes":  41821,
-                      "sha256":  "043f3be3f4c121c29e8f737fe35aeef8cfedcc5f925707bd32de89cd14b57449"
-                  },
-                  {
-                      "path":  "docs/06_软件开发与实施合同范本.docx",
-                      "bytes":  45268,
-                      "sha256":  "ad38c13a1ee8ff7eb2427356e59cf08c6015902ca0c850462d00aad3c93ddf1d"
-                  },
-                  {
-                      "path":  "docs/07_机场须提供的数据接口和规则清单.docx",
-                      "bytes":  40903,
-                      "sha256":  "c331d672f4e71f91a39e061c3122cf7fac3a2ef37fe6968da34af84f70a303df"
-                  },
-                  {
-                      "path":  "docs/08_新版操作与升级补充说明.docx",
-                      "bytes":  42177,
-                      "sha256":  "353ef5ed37c5a087adcd66fafdbbfa8b19dd4a3d7be2fb4cc2c449eeb55aa738"
-                  },
-                  {
-                      "path":  "evidence/browser-acceptance.json",
-                      "bytes":  8638,
-                      "sha256":  "516ef0579f6a73594d4316627785c3a472c7df6c64ba0fa51f090a9ea27b82ab"
-                  },
-                  {
-                      "path":  "evidence/business-simulation.json",
-                      "bytes":  16536,
-                      "sha256":  "3a261b26e2c49bf7b0907fd44c8e0eb1da85b0a3b788326d161c379a3cd3be16"
-                  },
-                  {
-                      "path":  "evidence/domain-tests.tap",
-                      "bytes":  23358,
-                      "sha256":  "2a303f3cdeeff89db92a54ed2ad95dddfce818d75447f36987c5b74d4fefd848"
-                  },
-                  {
-                      "path":  "evidence/http-performance.json",
-                      "bytes":  3273,
-                      "sha256":  "bbdcb316656902a6706c128f116309fac0e477302a4e6fcc9f6175b6f10a9227"
-                  },
-                  {
-                      "path":  "evidence/review-browser.json",
-                      "bytes":  4098,
-                      "sha256":  "e89ab8b7b3502783df1d34433b22c3b282cae057453f234c6695e4a1d29ff75a"
-                  },
-                  {
-                      "path":  "evidence/service-acceptance.json",
-                      "bytes":  2458,
-                      "sha256":  "2ff8b2806c69da07474a5dacba0f47fd1d7b763c2ab7390af844092f9b978d4f"
-                  },
-                  {
-                      "path":  "evidence/shift-performance.json",
-                      "bytes":  2561,
-                      "sha256":  "5b85dd251058d0e133ec66e73b78948a689f15ab1b53b6f5fd91e0d8646d4cdf"
-                  },
-                  {
-                      "path":  "evidence/source-metrics.json",
-                      "bytes":  11365,
-                      "sha256":  "29db616de0d0623977303a826c686b10ebebc88a557472d6f3a886032c22f67e"
-                  },
-                  {
-                      "path":  "evidence/supervision-check.json",
-                      "bytes":  1334,
-                      "sha256":  "4d2caebd78786420e1c60d279c1d0acfeda0524ff3047148f51ad2ff60835dbc"
-                  },
-                  {
-                      "path":  "evidence/两班台账核对/错填责任人及期限-人工清点.csv",
-                      "bytes":  501,
-                      "sha256":  "16a8f3a8d59ff1cdb04661d8acd005d695da9a0df015972d13b5faea9f12680a"
-                  },
-                  {
-                      "path":  "evidence/两班台账核对/单独错填现场人次-人工清点.csv",
-                      "bytes":  345,
-                      "sha256":  "84307357a6efa68458539a73e7f4d3876ed00287dccfe590712514d0abe4f39e"
-                  },
-                  {
-                      "path":  "evidence/两班台账核对/交出班-服务导出.json",
-                      "bytes":  2738,
-                      "sha256":  "be2cfadecebaafa1f07ec6d23b1ef88f4a9be6a08a22edb66bcc10ebdaa27de2"
-                  },
-                  {
-                      "path":  "evidence/两班台账核对/交出班-人工清点.csv",
-                      "bytes":  345,
-                      "sha256":  "62caee55eeb042b6588ac744197ac0a2a1834e6766ac214a1f0b87c181a42a85"
-                  },
-                  {
-                      "path":  "evidence/两班台账核对/接续班-服务导出.json",
-                      "bytes":  4151,
-                      "sha256":  "64fb70ca980d8705a4ee73f96c40cf49bf086bde1569fee631e5e5cdcda8bdb2"
-                  },
-                  {
-                      "path":  "evidence/两班台账核对/接续班-人工清点.csv",
-                      "bytes":  491,
-                      "sha256":  "00e0abc68ae39b849c99b23bfa7997d618a32d196efa5fa0ba96e55ed1d00921"
-                  },
-                  {
-                      "path":  "evidence/两班台账核对/清点比对结果.json",
-                      "bytes":  2613,
-                      "sha256":  "bcddcf762785eb19ab45f5db4f4337fec921a4cf05775373e6f2e7611acd792d"
-                  },
-                  {
-                      "path":  "init-demo.cmd",
-                      "bytes":  221,
-                      "sha256":  "76fca2a01a10b5e53da29bdddd5004e40df93f344b3faf581ee85b5c03848b95"
-                  },
-                  {
-                      "path":  "init-empty.cmd",
-                      "bytes":  214,
-                      "sha256":  "78526f1dd4adad26384bbd77dc159e5a6037396b477f2ccd1af36212dd5802e5"
-                  },
-                  {
-                      "path":  "operations/acceptance.cjs",
-                      "bytes":  15086,
-                      "sha256":  "1c8862f652a6e9decc49c338c33f66aab281f3a664f79271782b73e523911ef7"
-                  },
-                  {
-                      "path":  "operations/browser-acceptance.cjs",
-                      "bytes":  19115,
-                      "sha256":  "6386af83ce094ce4d444689976a70a56dcb87a492a84eca889d925c288acb88f"
-                  },
-                  {
-                      "path":  "operations/browser-workflow-cases.cjs",
-                      "bytes":  33005,
-                      "sha256":  "944bd8fdf5ea58728ed703ed2253fefa0f12c2532534f77cc3b84906483493d2"
-                  },
-                  {
-                      "path":  "operations/check-files.cjs",
-                      "bytes":  1146,
-                      "sha256":  "4a5ae8e6e56abba0f0d5aaf406e17449a462ebfb31a2304985fa1d41e93787a1"
-                  },
-                  {
-                      "path":  "operations/http-performance.cjs",
-                      "bytes":  11747,
-                      "sha256":  "3f47dd88c6bad6383063867f910a82576fb7049d017e7c236f567a49fca07209"
-                  },
-                  {
-                      "path":  "operations/intake/change-review.cjs",
-                      "bytes":  20907,
-                      "sha256":  "72268532c9baf95afe3b3823f3623583ccb46ff2a5e6d17d98f5897ac61df1c4"
-                  },
-                  {
-                      "path":  "operations/intake/convert.cjs",
-                      "bytes":  9113,
-                      "sha256":  "88382dd48b65fd2249ed831cb2617d1453edda6c150649edbbe440733030c087"
-                  },
-                  {
-                      "path":  "operations/intake/csv.cjs",
-                      "bytes":  3761,
-                      "sha256":  "2e6a32288233327bca3388c617c5477d6d1187a54511c281d69e46c619894cfb"
-                  },
-                  {
-                      "path":  "operations/intake/ledger.cjs",
-                      "bytes":  7839,
-                      "sha256":  "67f985e7d6a3128d65f31134f960811e12de76a0d5b1dae9f0613fce4dbf176d"
-                  },
-                  {
-                      "path":  "operations/intake/readiness.cjs",
-                      "bytes":  6479,
-                      "sha256":  "2681a5a598eefa3d6eb4d70e867262d4b6dccc30b18fda20766fcd43d4a1e785"
-                  },
-                  {
-                      "path":  "operations/intake/tables.cjs",
-                      "bytes":  3979,
-                      "sha256":  "417d14ee3d5f910f43a83999988a856f9d9b779634907836ed6f641ebec4c391"
-                  },
-                  {
-                      "path":  "operations/package-release.ps1",
-                      "bytes":  4828,
-                      "sha256":  "46f5774ca4234b8a831e6e2a5a09248e1b309d171c5405eb5860e69f3668e359"
-                  },
-                  {
-                      "path":  "operations/review-browser.cjs",
-                      "bytes":  13054,
-                      "sha256":  "9a65c0b031d0d59be03fa493ed75984c21cf9b440883347e2832584b0ceeb553"
-                  },
-                  {
-                      "path":  "operations/site-input.cjs",
-                      "bytes":  6255,
-                      "sha256":  "2b3d3aebd585882f18e76eb303a9e3bc177bdb117a5b389ed13425d8508db793"
-                  },
-                  {
-                      "path":  "operations/source-metrics.cjs",
-                      "bytes":  3987,
-                      "sha256":  "666f22f92088b1224a669fad6aacfc31c2c5603e0c80a9a8b29f7b4e28b9ee43"
-                  },
-                  {
-                      "path":  "operations/supervision-check.cjs",
-                      "bytes":  9102,
-                      "sha256":  "6657b91d61aef1f6b88012a97f233d8c3cae06ffc64e1195f093d0d87d38a660"
-                  },
-                  {
-                      "path":  "operations/watch.cjs",
-                      "bytes":  1784,
-                      "sha256":  "811ce1866d51b1e01c3c4db514496ed44cf3ad57790658bd7f81f5cab06f931d"
-                  },
-                  {
-                      "path":  "package-release.cmd",
-                      "bytes":  163,
-                      "sha256":  "9f3de592151e661c5d28e6d6ee2550094eda14e327ac91897739ff4a6c58a4d6"
-                  },
-                  {
-                      "path":  "runtime/LICENSE",
-                      "bytes":  160555,
-                      "sha256":  "64baf6633cdbe45fcb8c0cabcb9c278b325b1ff1f828b51481d4e4e2b4c8c7c6"
-                  },
-                  {
-                      "path":  "runtime/node.exe",
-                      "bytes":  91011912,
-                      "sha256":  "1a86b01b32f129527aaf4226c334a8f75a0d318fd021c9f05112f3b8bac08c25"
-                  },
-                  {
-                      "path":  "runtime/ORIGIN.txt",
-                      "bytes":  320,
-                      "sha256":  "97ef1ca21f2ecb25ec3ab0acdb37d904a94754425eb282942aae9521ad3131a8"
-                  },
-                  {
-                      "path":  "site-input.cmd",
-                      "bytes":  104,
-                      "sha256":  "5fbf9678d22dc7746dd69540da874b77ec55d055b937a387344d291ca4054901"
-                  },
-                  {
-                      "path":  "start.cmd",
-                      "bytes":  483,
-                      "sha256":  "e5476702bf41921b1a262908718ff4a00bc57b54b170f6f08b0c837574cc5704"
-                  },
-                  {
-                      "path":  "verify.cmd",
-                      "bytes":  289,
-                      "sha256":  "eefbf3c569886df49f3eb095c6bf8c10980cabc2087208f4c9ba59eb93508b13"
-                  },
-                  {
-                      "path":  "watch.cmd",
-                      "bytes":  133,
-                      "sha256":  "f595d027dfe5650bcb1df72226577701f4f2f1e334cff9951e199742a4b4f010"
-                  },
-                  {
-                      "path":  "从这里开始.md",
-                      "bytes":  13109,
-                      "sha256":  "8bcede7cba120c7f5dc0afab9828f637ead2253a7265cd8f90f607f055731336"
-                  }
-              ]
+  "release": "2.0.0",
+  "edition": "handoff",
+  "sha256": {
+    ".dockerignore": "204278639ea6a37e11f9d07517d5889cf9b4888aa2d8333e25a2aa7f01f3cd09",
+    ".gitignore": "ede5c064ee864e3ba96c1bdebedadb6bc29dac0787e4ee448608fdc11ff785e4",
+    "README.md": "0c306dda037e3db5976b7ffc5a522d8aa879b3e58fd19844d1a099445bcb751a",
+    "compose.prebuilt.yaml": "773586ec5f34fce66c54035bb410595d6b7cb75592779eee37624162ec7f0aa0",
+    "compose.yaml": "10cddefeac6c1dafc997f7106704d0e6de5db03d0d6551053f9ba1bbc8f622d9",
+    "dist/engine.jar": "2c9a43f1c0ea4fede8abbfa9824cc054c1293b160040a143f9499fb72ef87870",
+    "dist/ingest.jar": "7e4d7f2608917dead8bd1a66a084899fc6be07b9e4a68257ab4475199995a2d4",
+    "dist/web.jar": "6f7c7da133c4aa24c1aa7729abbaa763d06bd6d6dc39d5f3e8fcc3d4a3947153",
+    "docs/00_软件交付移交单.docx": "d3c6a69058132983620ee3f0cfb9287906c38ae257e4dc935a2120d976d5c1f3",
+    "docs/01_软件需求规格说明书.docx": "354157dc182914aac0b9d074935fe0f775b02f5094a0cd5bc092b6dce4c90385",
+    "docs/02_架构设计说明书.docx": "ab224b1d3c486ea835a20226a439fe416b15a2f3021dff151be0d02b29263cae",
+    "docs/03_产品使用说明书.docx": "94f94315b183d84543df483bf374eec1b70ca1ee4ea90343fd6307ee0b84b945",
+    "docs/04_部署运维与二次开发手册.docx": "9684771eb9f645225127d257cb798558bd931349232e96fa533bc66811efbc89",
+    "docs/05_三服务模拟联调与首期功能复验.docx": "47c02650f2d95516cd7f8fc7b992550693ccc82c7088a69d8d8f582b4f758372",
+    "docs/06_软件开发与实施合同范本.docx": "19c0e20587a7ef02d474a6f8c2e4c9c38ab94e81aa6bab8c8dc18f6f0c964b9e",
+    "docs/07_机场须提供的数据接口和规则清单.docx": "027710d848e867ebc820f74ed5a64c58dc8d7c42e0f789a8018886574a42080f",
+    "docs/机场待供事项.md": "3fb2bc8876d070a62ca99a56625dfd0aaa9adf01db06bd7e366427877a1b0d02",
+    "docs/设计实现对照.md": "bd3b262ed2649560a769bdc273584d065db2968a3acb867b81fb85863dd1b752",
+    "engine/README.md": "4bef4f11e046b2dfcbeafe0f77190df42119cd04270d6abc8bf6d627af065d32",
+    "engine/db/demo.sql": "d08818674da89cafb332e741de95ea040a2ac25a333e96a1cf76f56289c1045d",
+    "engine/db/engine.sql": "fa6fa3602be12a1c6b6334165424e86bff445dfa8b5e2c5f7adf18d8a4051225",
+    "engine/pom.xml": "4b7502f2e523401c4f53dd634d09f0c95b895558961ba018dacd5669ba788ae3",
+    "engine/src/main/java/cn/airport/engine/CommandService.java": "dad62a00cd63f37c5e8a8c79f3478ce9cdd0ffefec859021a72146983bb52b93",
+    "engine/src/main/java/cn/airport/engine/DomainError.java": "183d7117e1f4ddf19d5ed4585740107cdb00cb2a71ce83b2be90e89aca03846f",
+    "engine/src/main/java/cn/airport/engine/Eligibility.java": "5f5681813620e11af85be661dc228b13110fdb7ec08a458f592ebed08d436164",
+    "engine/src/main/java/cn/airport/engine/EngineApi.java": "8a6b27b115414a49959d0d13dfb1d00c3d2d2930ce013f6de19e079481a85b24",
+    "engine/src/main/java/cn/airport/engine/EngineApplication.java": "24fc7fbfdf49401fef84846a5bc8d5452084679c5f66acb311d1c984de7f78b7",
+    "engine/src/main/java/cn/airport/engine/FlightConsumer.java": "4b0fce8253dd32b2c90b4fa57b1f2ebee6c217a5b5a345122f413a082ec3719f",
+    "engine/src/main/java/cn/airport/engine/FlightProcessor.java": "0e8789e573b6640f2d8508585f49cc28816a9bcfa9a90cf5481ea10e0161b5fd",
+    "engine/src/main/java/cn/airport/engine/Ledger.java": "8734aea7f7efdb3780e3f7706214695973602ce86a977195159c5b00bae0a348",
+    "engine/src/main/java/cn/airport/engine/Store.java": "38e54a3d7886501e9ebb71daf7127f6c3f61687192e5e7078c08879fce92002b",
+    "engine/src/main/java/cn/airport/engine/Values.java": "ab45021686eb5143c3d8ddddf541ade42d436c88312f369f0ecd83b3b604e9d0",
+    "engine/src/main/resources/application.properties": "8df7458e0849bcf1911e8b0ae841172bfe4f718a3ea43e7e33ddf71fa6e3bfe3",
+    "engine/src/test/java/cn/airport/engine/RecoveryProbe.java": "a9a5a11ba1ef70eebc4ff95319067d7ff356199f4f4d9d3a5675be055d7bd97b",
+    "evidence/acceptance.json": "88eda8d1a451c4563e27486f17eeeb118398fec71f1c8ebd09c487451da43263",
+    "evidence/browser.json": "c9e7e2a8fc99f8a0eb4bf4e40b42e551751a07171d3afbc31f53a69a987ebadb",
+    "evidence/engine-clean-build.json": "07715387f4b023a6fa1a2c22928e8a689cf4b272a8df7401669d1b0da5e1a2dc",
+    "evidence/engine-extra.json": "ec4e8c9db846e6117093e0326b4fc873f2d08aaa07a8b12901b56c0a2e046f68",
+    "evidence/fr01-review.json": "7f72fd30175f5b42a4b65b282957837e4afe3296da3a58c21c676a21b325d004",
+    "evidence/independent-acceptance.json": "5617419d3bac6988efb8902c8da5cfc3f40ee5c3d4e379d1192a92d51cdaf158",
+    "evidence/independent-mysql.json": "8e7a7b31ebc05f9e9180777b39ffce56924b130b57ba2d964d5df10dbcaac681",
+    "evidence/ingest-clean-build.json": "d088b561c5c1a668dc5c2c9b555aa837204f67026919e1b4f5c01c016d4ba603",
+    "evidence/ingest-replay.json": "36fdb8f1bc8a71901a41e201763d3c82a1813c3dc17794e49c96ae6c5390b94a",
+    "evidence/mysql.json": "77a54b3092f0a7b844d2ff4c6d785bde3206d782dd9380194d4701c500f426f0",
+    "evidence/recovery-proof.json": "2a4dcb9ae70af681d440aeecf5f29e3ed57cc55719880ac3367407d76be5f24c",
+    "evidence/web-clean-build.json": "6eb7193baa08d45acedaea6a08623080a7ab3449cb5be0d94aecee109a4452d0",
+    "ingest/README.md": "33ace8c9f93393a2c0ce2f8c7511df62354770eaa92578921de5ca53d6b32d86",
+    "ingest/db/ingest.sql": "a560be79c0cd549b8525b8e9ffba7d27a05bcc3c61d812bf062f61ebfccf142e",
+    "ingest/db/migrations/001_dispatch_review.sql": "e15e6f41936ffe8f5a6a579389d6cb0a19f5d6833342727ded80bd63a79c3883",
+    "ingest/examples/flight-delay.xml": "1966c7fb9ff2adf60008f0af42bb8af1528f827965b2458c3e8dc99c323e3202",
+    "ingest/examples/flight.xml": "d37a781e37d71c9ba827cbb4c31a1813d54ed59e1876937313427c5920c196c8",
+    "ingest/examples/replay.py": "97d014c9503f2924d3ce660a4699b5ce07e722d331530004c62352c12b324b94",
+    "ingest/examples/simulation-v1.xsd": "149a5e509b705f27deb91f3a9299bdaf2378637d3e64fbbd87092fe6783543d6",
+    "ingest/pom.xml": "c429f989334c0acae3ad0f35a29f46424a6c101a0fc59dbffc0cb991fe246d33",
+    "ingest/src/main/java/cn/airport/ingest/FlightMessage.java": "3a4a8c8b283b4c361074245a914c3ba26500e9eb39d83c9792f49e4e2ca909db",
+    "ingest/src/main/java/cn/airport/ingest/FlightStore.java": "413759f0fa6a53fd6178aa049933a32339404a5fb2ea79a82f6d05bee98d0b12",
+    "ingest/src/main/java/cn/airport/ingest/IngestApplication.java": "810fea004b099b526224e35ebc9005811b5656aeec47676d8625f90037b0208f",
+    "ingest/src/main/java/cn/airport/ingest/IngressController.java": "fc79a01683772cdfee799f943b1d9a8ab18c552bc2f4897bf72b375ac1836a18",
+    "ingest/src/main/java/cn/airport/ingest/OutboxPublisher.java": "c99942b80d0cd82882d99585618f886d538dfb16280c79ea9c7ac7ac52c07fb0",
+    "ingest/src/main/resources/application.properties": "b6105d5e838632c91559869cefbb53ab9ad26d282ed3d7095c912b086aeabbfd",
+    "ingest/src/test/java/cn/airport/ingest/FlightMessageTest.java": "276c0897836246f87f9836c3d11faf21b171dfe8a97cc6e6aec93735a6d4d6b3",
+    "ops/Runtime.Dockerfile": "7cbfe7d89ae2db7be6ced614d9da670641518548ce164c29d53b50572914ebe1",
+    "ops/Runtime.Dockerfile.dockerignore": "4c3876264151c139b953f12301300ff59ba0e7e714ecb3f784d06f9f01c05a11",
+    "ops/Service.Dockerfile": "41d335ca740769b7d4c0bc331cd80c9d7775aa0fe248e7379a6cabce19b86934",
+    "ops/Web.Dockerfile": "315152a5ce9c3a47abc0d70f966759ea86791be46594d56a8be661403025f445",
+    "ops/check_package.py": "c13d86bbbf6f1f5db77636216efdfab023cc28402cccc8888e0e66b28792e6f3",
+    "ops/configure.py": "417181945ea1605d477df8a165a4f5a42f2d690bd6ed6ca7fd8ae0b35c648337",
+    "ops/grants.sql": "17a84c4becd0a02138ec2189fc9412dd048cbf702ad487f38d5f63ba3c41059c",
+    "ops/mysql-init.sh": "0311e9db9bc521a75fe114bf8bd94de08eb85d11ac276807773a54a61e1f21b9",
+    "ops/run_service.py": "e63a49ed913705c7f0e449c35c108711f18d0de3198d5cdead815a6fd988901d",
+    "verify/acceptance.py": "0766183e6baca51716da14a899d3f6f12836e34d2e58a367e713d67c4a71a000",
+    "verify/browser.cjs": "d94385a22afe60b3bed829321ad3e03e6ce55a67fe90ecf73159b14191faf42a",
+    "verify/browser.md": "0f924c4a3f1399a881d9a8e4444aa4674ceba47a87eb8437ef9190c3b763846e",
+    "verify/compose.extra.yaml": "d518cb3ad88c49023d9409996cf53af710adddc55f188bb860dd14533fc1b7bd",
+    "verify/extra.py": "643d95f0778ceab79280dda83704a1be23b04474c9d16b2d8563fef7b837c3fb",
+    "verify/fr01-review.py": "f64af5de4886acf7bbd0357318b9c276edffca9a2de0c902d1038928187ba559",
+    "verify/storage_proof.py": "32a845efe3e085c2a0933b45d0b6ce8f7cb5e9c3b44026dbd506c07701329280",
+    "web/README.md": "8756fb606081c387ca1a1da332de80329908bc274a3c780ef88e7e24117afe45",
+    "web/frontend/index.html": "c85b42f0bfe758afb2e5a8c21a91b5299a0f519dc5be012d4328c4ea585f112f",
+    "web/frontend/package-lock.json": "a5572ddd5ff0e4144b0e5e8f904f57cedb9d764b4fa4a5d3a41712e62e259ad9",
+    "web/frontend/package.json": "7cc0ee40102d9af138d803d3a921878ad266835d96eb8f744aacce54aef145de",
+    "web/frontend/src/App.vue": "977e134c14968867df5fd28b80c014ec7d393225e9bb35ff394ed7d79b0c6075",
+    "web/frontend/src/api.ts": "2245b2598cf061a1eaf2e62edce5f9cc510c4d7e025434a98130e1fa41604d9a",
+    "web/frontend/src/main.ts": "376d6b79d3eb52d0193d316f5b32e23251fc6d54ff0fa84094a3552e28e1286b",
+    "web/frontend/src/style.css": "50f7b43bb06ae5490742eca68416d7caa90cc1a5425cb48d082c3d1cd2dececa",
+    "web/frontend/tsconfig.json": "a386f20331fe20799b5560737e4f047da9f1d1841478b99dbd6fc2375bf3d62c",
+    "web/frontend/vite.config.ts": "422c14f0891856d101fec3a386e7a44cbc918f231e53191b7410693c77b10d14",
+    "web/pom.xml": "7345da206d5e3b88da924a49e177eb60ee021ba2ec69adf0aee8e3660a0530f1",
+    "web/src/main/java/cn/airport/web/Access.java": "4c551cef6735b8e960ab60bfe831d2edffa979a86ff80be42e83dcf17163bf9a",
+    "web/src/main/java/cn/airport/web/CursorCodec.java": "fd02ccc419e401a0d22962d8094931ae3c904af71ea22e6cb380267ea9a99bdc",
+    "web/src/main/java/cn/airport/web/DispatchApi.java": "6b132ad8a0e19fce0ab09350dba9512a4d10781e520ed4e2bb65619b86efec28",
+    "web/src/main/java/cn/airport/web/ReadModel.java": "b809bf4d30744b3edfda2ebcfee54137ea51460282382daea5c5b46ad940f344",
+    "web/src/main/java/cn/airport/web/SessionController.java": "2ba4ed25338c97594b1d955e118f2719444a29987ebf872915a6b43af45dff43",
+    "web/src/main/java/cn/airport/web/WebApplication.java": "9ce3c60b4e13ca8a07ba6cee2f58678adf3b9c6e80b9fd92725688b38ea0ea3f",
+    "web/src/main/resources/application.properties": "81d16ba62b749b086a3f518d55e5a4a53e7c4e87e4b18f9c5ec39c2f79c50078",
+    "web/src/main/resources/static/assets/index-Cp2vdvBl.js": "8ee60fd1c99f6b2eef77fe0cd3c72d16f0e7123ea7b860071a7fa40829c48a42",
+    "web/src/main/resources/static/assets/index-LjLvIrnB.css": "f05bbcc011e01261f43a7a950387247f874a3f600c11e361942e4e52c9e09d98",
+    "web/src/main/resources/static/index.html": "f7c1c841604a9b85915ea444c0bd89febc586b2c72a432c116219b6cfed09113"
+  }
 }

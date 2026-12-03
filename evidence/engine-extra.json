@@ -1,0 +1,276 @@
+{
+  "airport": "XQA36A69",
+  "recordedAt": "2026-12-03T14:43:09.758117+00:00",
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "FR-01 同一共用任务关联两个已消费航段",
+      "result": "PASS",
+      "observed": "1\t2"
+    },
+    {
+      "case": "FR-03 作业结束等于资格截止可确认",
+      "result": "PASS",
+      "observed": {
+        "personId": "XQA36A69-E",
+        "personName": "XQA36A69-E",
+        "eligible": true,
+        "reason": "在岗、资格、前后占用和双向转场均满足",
+        "idleMinutes": 600
+      }
+    },
+    {
+      "case": "FR-05 可用性已核实而班次起点未知，可派并标注次序待核",
+      "result": "PASS",
+      "observed": {
+        "personId": "XQA36A69-U",
+        "personName": "XQA36A69-U",
+        "eligible": true,
+        "reason": "可用时段和到位条件已核实，班次起点缺失，优选次序待核",
+        "idleMinutes": null
+      }
+    },
+    {
+      "case": "FR-02 前序及完工时限 AFTER",
+      "result": "PASS",
+      "observed": {
+        "personId": "XQA36A69-W",
+        "personName": "XQA36A69-W",
+        "eligible": true,
+        "reason": "在岗、资格、前后占用和双向转场均满足",
+        "idleMinutes": 630
+      }
+    },
+    {
+      "case": "FR-02 前序及完工时限 TIGHT",
+      "result": "PASS",
+      "observed": {
+        "personId": "XQA36A69-W",
+        "personName": "XQA36A69-W",
+        "eligible": false,
+        "reason": "前序任务未生成、已撤销或无法在本项开始前结束",
+        "idleMinutes": null
+      }
+    },
+    {
+      "case": "FR-02 前序及完工时限 LIMITED",
+      "result": "PASS",
+      "observed": {
+        "personId": "XQA36A69-W",
+        "personName": "XQA36A69-W",
+        "eligible": false,
+        "reason": "计划结束超过最晚完成时刻",
+        "idleMinutes": null
+      }
+    },
+    {
+      "case": "FR-02 前序及完工时限 EXTREADY",
+      "result": "PASS",
+      "observed": {
+        "personId": "XQA36A69-W",
+        "personName": "XQA36A69-W",
+        "eligible": true,
+        "reason": "在岗、资格、前后占用和双向转场均满足",
+        "idleMinutes": 645
+      }
+    },
+    {
+      "case": "FR-02 前序及完工时限 EXTWAIT",
+      "result": "PASS",
+      "observed": {
+        "personId": "XQA36A69-W",
+        "personName": "XQA36A69-W",
+        "eligible": false,
+        "reason": "前序完成条件待核或预计晚于本项开始",
+        "idleMinutes": null
+      }
+    },
+    {
+      "case": "FR-01 外部前序以条件输入，不占本系统名额",
+      "result": "PASS",
+      "observed": "0"
+    },
+    {
+      "case": "FR-01/11 主航段撤销，共用作业与原决定仍有效",
+      "result": "PASS",
+      "observed": "XQA36A69-B\tACTIVE\tb1b459fd-148d-4a60-b065-ceeb7a45291a"
+    },
+    {
+      "case": "FR-09 换位超出专项授权，保留原决定历史并释放失效占用",
+      "result": "PASS",
+      "observed": "RELEASE\tXQA36A69-S\t机位超出人员专项授权范围"
+    },
+    {
+      "case": "FR-03/08 改时五分钟导致资格中途失效",
+      "result": "PASS",
+      "observed": "岗位资格未覆盖作业时段"
+    },
+    {
+      "case": "FR-08 回到原时刻不自动撤换已确认替补",
+      "result": "PASS",
+      "observed": "XQA36A69-W"
+    },
+    {
+      "case": "FR-01/12 两个运行日同号各有航段，次日作业独立",
+      "result": "PASS",
+      "observed": "2\t3"
+    },
+    {
+      "case": "FR-02/06 多人多岗各占一席，同人不能同时填另一席",
+      "result": "PASS",
+      "observed": {
+        "occupied": {
+          "personId": "XQA36A69-W",
+          "personName": "XQA36A69-W",
+          "eligible": false,
+          "reason": "与已确认任务时间重叠 XQA36A69-NEXT:PAIR",
+          "idleMinutes": null
+        },
+        "substitute": {
+          "personId": "XQA36A69-S",
+          "personName": "XQA36A69-S",
+          "eligible": true,
+          "reason": "在岗、资格、前后占用和双向转场均满足",
+          "idleMinutes": 2040
+        },
+        "inspection": {
+          "personId": "XQA36A69-W",
+          "personName": "XQA36A69-W",
+          "eligible": false,
+          "reason": "岗位资格未覆盖作业时段",
+          "idleMinutes": null
+        }
+      }
+    },
+    {
+      "case": "FR-06/13 班次按岗位分列缺额",
+      "result": "PASS",
+      "observed": {
+        "INSPECT": {
+          "roleId": "INSPECT",
+          "required": 1,
+          "assigned": 0,
+          "missing": 1
+        },
+        "LOAD": {
+          "roleId": "LOAD",
+          "required": 8,
+          "assigned": 1,
+          "missing": 7
+        }
+      }
+    },
+    {
+      "case": "FR-11 最后关联航段撤销，结束共用作业",
+      "result": "PASS",
+      "observed": "CANCELLED\t0"
+    },
+    {
+      "case": "FR-13 延后变更仍可还原班末清点的人、岗位和确认决定",
+      "result": "PASS",
+      "observed": {
+        "snapshotId": "ab5822e1-8f74-4f85-a3a5-ca3c00c732c3",
+        "atClose": 1,
+        "decisionId": "b1b459fd-148d-4a60-b065-ceeb7a45291a"
+      }
+    }
+  ],
+  "committedEvents": [
+    {
+      "flightId": "XQA36A69-A",
+      "eventId": "48697800-086c-4925-888f-f27ee24de531",
+      "revision": 1
+    },
+    {
+      "flightId": "XQA36A69-B",
+      "eventId": "53d68605-a209-4731-9781-a2cbc41a6086",
+      "revision": 1
+    },
+    {
+      "flightId": "XQA36A69-A",
+      "eventId": "a8aa4586-9f74-412d-9d99-f7e21858b69e",
+      "revision": 2
+    },
+    {
+      "flightId": "XQA36A69-B",
+      "eventId": "59a77ddb-44eb-4ce2-87b3-048a92a4af72",
+      "revision": 2
+    },
+    {
+      "flightId": "XQA36A69-B",
+      "eventId": "25934cb5-4e75-430e-b944-94c891d339fc",
+      "revision": 3
+    },
+    {
+      "flightId": "XQA36A69-B",
+      "eventId": "34ce81f7-b05a-471b-ad79-5ef104f35baf",
+      "revision": 4
+    },
+    {
+      "flightId": "XQA36A69-B",
+      "eventId": "e31d4ee3-3cdb-46e6-b37e-d360942207e1",
+      "revision": 5
+    },
+    {
+      "flightId": "XQA36A69-NEXT",
+      "eventId": "a98b9f97-a49c-463f-996a-e916f42a3070",
+      "revision": 1
+    },
+    {
+      "flightId": "XQA36A69-B",
+      "eventId": "0cc67323-90ca-454f-9789-426c7b1fd6ca",
+      "revision": 6
+    }
+  ],
+  "transportProof": {
+    "publishedAndConsumed": 9,
+    "source": "A-CDM HTTP → MySQL flight_event/outbox → RabbitMQ → engine_inbox → engine HTTP",
+    "rows": [
+      {
+        "eventId": "48697800-086c-4925-888f-f27ee24de531",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 1
+      },
+      {
+        "eventId": "a8aa4586-9f74-412d-9d99-f7e21858b69e",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 2
+      },
+      {
+        "eventId": "53d68605-a209-4731-9781-a2cbc41a6086",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 1
+      },
+      {
+        "eventId": "59a77ddb-44eb-4ce2-87b3-048a92a4af72",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 2
+      },
+      {
+        "eventId": "25934cb5-4e75-430e-b944-94c891d339fc",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 3
+      },
+      {
+        "eventId": "34ce81f7-b05a-471b-ad79-5ef104f35baf",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 4
+      },
+      {
+        "eventId": "e31d4ee3-3cdb-46e6-b37e-d360942207e1",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 5
+      },
+      {
+        "eventId": "0cc67323-90ca-454f-9789-426c7b1fd6ca",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 6
+      },
+      {
+        "eventId": "a98b9f97-a49c-463f-996a-e916f42a3070",
+        "publishState": "PUBLISHED",
+        "consumedRevision": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "case": "Web 源码独立干净编译",
+  "result": "PASS",
+  "verifiedAtUtc": "2026-12-03T14:47:56.647500+00:00",
+  "environment": {
+    "os": "Windows x64",
+    "node": "24.22.1",
+    "npm": "10.9.4",
+    "java": "21.0.13.1",
+    "maven": "3.9.12",
+    "springBoot": "4.0.3",
+    "vite": "7.1.12"
+  },
+  "inputs": {
+    "cleanDirectory": true,
+    "count": 17,
+    "paths": [
+      "frontend/index.html",
+      "frontend/package-lock.json",
+      "frontend/package.json",
+      "frontend/src/App.vue",
+      "frontend/src/api.ts",
+      "frontend/src/main.ts",
+      "frontend/src/style.css",
+      "frontend/tsconfig.json",
+      "frontend/vite.config.ts",
+      "pom.xml",
+      "src/main/java/cn/airport/web/Access.java",
+      "src/main/java/cn/airport/web/CursorCodec.java",
+      "src/main/java/cn/airport/web/DispatchApi.java",
+      "src/main/java/cn/airport/web/ReadModel.java",
+      "src/main/java/cn/airport/web/SessionController.java",
+      "src/main/java/cn/airport/web/WebApplication.java",
+      "src/main/resources/application.properties"
+    ],
+    "identicalToSourceDelivery": true,
+    "initialNodeModules": false,
+    "initialCompiledJava": false,
+    "initialStaticBundle": false,
+    "copiedApplicationEnvironment": false,
+    "publicDependencyCacheUsed": true
+  },
+  "steps": [
+    {
+      "directory": "frontend",
+      "command": "npm ci",
+      "exitCode": 0,
+      "packagesInstalled": 45
+    },
+    {
+      "directory": "frontend",
+      "command": "npm run build",
+      "exitCode": 0,
+      "checks": [
+        "vue-tsc --noEmit",
+        "vite build"
+      ]
+    },
+    {
+      "directory": "web",
+      "command": "mvn clean verify",
+      "exitCode": 0,
+      "mavenResult": "BUILD SUCCESS",
+      "webModuleSurefireTests": 0
+    }
+  ],
+  "staticAssets": {
+    "assets/index-Cp2vdvBl.js": {
+      "bytes": 88493,
+      "sha256": "8ee60fd1c99f6b2eef77fe0cd3c72d16f0e7123ea7b860071a7fa40829c48a42",
+      "byteIdentical": true
+    },
+    "assets/index-LjLvIrnB.css": {
+      "bytes": 4130,
+      "sha256": "f05bbcc011e01261f43a7a950387247f874a3f600c11e361942e4e52c9e09d98",
+      "byteIdentical": true
+    },
+    "index.html": {
+      "bytes": 418,
+      "sha256": "f7c1c841604a9b85915ea444c0bd89febc586b2c72a432c116219b6cfed09113",
+      "byteIdentical": true
+    }
+  },
+  "comparisonTargets": [
+    "fresh build output",
+    "Web source delivery static directory",
+    "fresh Spring Boot JAR resources",
+    "delivery Spring Boot JAR resources"
+  ],
+  "jarComparison": {
+    "releaseSha256": "6f7c7da133c4aa24c1aa7729abbaa763d06bd6d6dc39d5f3e8fcc3d4a3947153",
+    "cleanSha256": "1c2fffe832b7b149564e4237b7db7d3359bc8654e6c58dd3ed7459fff8f88b8c",
+    "sameFileEntryNames": true,
+    "totalNonDirectoryEntries": 160,
+    "differentUncompressedEntries": []
+  },
+  "scope": "基于普通工具链和公共依赖缓存从源码构建。服务与数据库的行为证据单列于流程及浏览器复验报告，本记录核验构建和制品内容。"
+}

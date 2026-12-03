@@ -1,0 +1,4 @@
+services:
+  engine:
+    ports:
+      - "127.0.0.1:${EXTRA_ENGINE_PORT:-8082}:8082"

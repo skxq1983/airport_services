@@ -1,0 +1,67 @@
+{
+  "run": "D4B2B77",
+  "events": [
+    {
+      "eventId": "11aa56ca-2bc2-4165-bb1a-6f659447af7a",
+      "flightId": "SIM-D4B2B77-BASE",
+      "legRevision": "1",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "11aa56ca-2bc2-4165-bb1a-6f659447af7a",
+      "taskId": "SIM-D4B2B77-BASE:GROUND"
+    },
+    {
+      "eventId": "450b08cf-5a20-4e99-80dd-df92fbb6b79d",
+      "flightId": "SIM-D4B2B77-EDGE",
+      "legRevision": "1",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "450b08cf-5a20-4e99-80dd-df92fbb6b79d",
+      "taskId": "SIM-D4B2B77-EDGE:GROUND"
+    },
+    {
+      "eventId": "a39355af-879e-4300-8569-21630fbe6e42",
+      "flightId": "SIM-D4B2B77-EDGE",
+      "legRevision": "2",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "a39355af-879e-4300-8569-21630fbe6e42",
+      "taskId": "SIM-D4B2B77-EDGE:GROUND"
+    },
+    {
+      "eventId": "a6ef4b9d-c0f3-42c9-9d5d-e7b4feaa7038",
+      "flightId": "SIM-D4B2B77-FLEX",
+      "legRevision": "1",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "a6ef4b9d-c0f3-42c9-9d5d-e7b4feaa7038",
+      "taskId": "SIM-D4B2B77-FLEX:GROUND"
+    },
+    {
+      "eventId": "e025834f-008c-450d-a01c-f1e3f60bc222",
+      "flightId": "SIM-D4B2B77-FLEX",
+      "legRevision": "2",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "e025834f-008c-450d-a01c-f1e3f60bc222",
+      "taskId": "SIM-D4B2B77-FLEX:GROUND"
+    },
+    {
+      "eventId": "f25e72b8-43ab-4b3d-8219-d49c5e6fd96d",
+      "flightId": "SIM-D4B2B77-FLEX",
+      "legRevision": "3",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "f25e72b8-43ab-4b3d-8219-d49c5e6fd96d",
+      "taskId": "SIM-D4B2B77-FLEX:GROUND"
+    },
+    {
+      "eventId": "f48f0417-9934-43ec-9fbf-1cf3a7466c1d",
+      "flightId": "SIM-D4B2B77-LATE",
+      "legRevision": "1",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "f48f0417-9934-43ec-9fbf-1cf3a7466c1d",
+      "taskId": "SIM-D4B2B77-LATE:GROUND"
+    }
+  ],
+  "originalAssignment": [
+    "SIM-D4B2B77-BASE:GROUND:LOAD:1",
+    "P01",
+    "6127db72-401e-4a9f-9c3a-9041b9cd9ffc",
+    "dispatcher"
+  ]
+}

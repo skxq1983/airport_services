@@ -1,0 +1,8 @@
+version: "3.8"
+services:
+  ingest:
+    build: {context: ., dockerfile: ops/Runtime.Dockerfile, args: {SERVICE: ingest}}
+  engine:
+    build: {context: ., dockerfile: ops/Runtime.Dockerfile, args: {SERVICE: engine}}
+  web:
+    build: {context: ., dockerfile: ops/Runtime.Dockerfile, args: {SERVICE: web}}

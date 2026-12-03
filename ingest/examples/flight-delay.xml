@@ -1,0 +1,4 @@
+<FlightDynamic xmlns="urn:airport:acdm:simulation:1" messageId="M-002" flightId="L-001" sourceVersion="2" mode="PATCH">
+  <EstimatedAt>2026-12-03T18:00:00+08:00</EstimatedAt>
+  <Status>DELAYED</Status>
+</FlightDynamic>

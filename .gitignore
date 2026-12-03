@@ -1,0 +1,6 @@
+.env
+**/target/
+**/node_modules/
+__pycache__/
+verification-output/
+

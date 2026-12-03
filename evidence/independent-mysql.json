@@ -1,0 +1,67 @@
+{
+  "run": "D018730",
+  "events": [
+    {
+      "eventId": "a44efb30-5908-40b0-9d92-c8a934dece6d",
+      "flightId": "SIM-D018730-BASE",
+      "legRevision": "1",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "a44efb30-5908-40b0-9d92-c8a934dece6d",
+      "taskId": "SIM-D018730-BASE:GROUND"
+    },
+    {
+      "eventId": "d5272f90-b3c1-4090-b2f2-c08f0c28586a",
+      "flightId": "SIM-D018730-EDGE",
+      "legRevision": "1",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "d5272f90-b3c1-4090-b2f2-c08f0c28586a",
+      "taskId": "SIM-D018730-EDGE:GROUND"
+    },
+    {
+      "eventId": "bfd13e2d-7fb5-42ee-917a-f7fa70f177d6",
+      "flightId": "SIM-D018730-EDGE",
+      "legRevision": "2",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "bfd13e2d-7fb5-42ee-917a-f7fa70f177d6",
+      "taskId": "SIM-D018730-EDGE:GROUND"
+    },
+    {
+      "eventId": "2b313bef-8450-4103-9010-3b5e4b0c7ee4",
+      "flightId": "SIM-D018730-FLEX",
+      "legRevision": "1",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "2b313bef-8450-4103-9010-3b5e4b0c7ee4",
+      "taskId": "SIM-D018730-FLEX:GROUND"
+    },
+    {
+      "eventId": "0848d3b4-da64-4018-8971-41a716a7a3ee",
+      "flightId": "SIM-D018730-FLEX",
+      "legRevision": "2",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "0848d3b4-da64-4018-8971-41a716a7a3ee",
+      "taskId": "SIM-D018730-FLEX:GROUND"
+    },
+    {
+      "eventId": "639a357b-23e4-4197-934a-81e5d00364ea",
+      "flightId": "SIM-D018730-FLEX",
+      "legRevision": "3",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "639a357b-23e4-4197-934a-81e5d00364ea",
+      "taskId": "SIM-D018730-FLEX:GROUND"
+    },
+    {
+      "eventId": "cd83b4a3-cf30-48c8-bc3a-e02a3e6660ca",
+      "flightId": "SIM-D018730-LATE",
+      "legRevision": "1",
+      "outbox": "PUBLISHED",
+      "consumedEventId": "cd83b4a3-cf30-48c8-bc3a-e02a3e6660ca",
+      "taskId": "SIM-D018730-LATE:GROUND"
+    }
+  ],
+  "originalAssignment": [
+    "SIM-D018730-BASE:GROUND:LOAD:1",
+    "P01",
+    "71d9c1e8-6578-4b44-9da6-22f8d82127ea",
+    "dispatcher"
+  ]
+}

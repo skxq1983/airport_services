@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "scope": "MySQL: intake persisted original; engine rollback, commit, redelivery; broker transport excluded here",
+  "airport": "XRC84B01",
+  "flightId": "XRC84B01-A",
+  "eventId": "79838165-f3f4-4cb1-97c3-90f2fc53fc6b",
+  "assertion": "PASS rollback: no inbox/task/cursor; commit and redelivery: exactly one inbox/task/slot, version=1",
+  "afterRealBrokerRecovery": {
+    "outboxState": "PUBLISHED",
+    "consumedRecords": 1,
+    "taskCount": 1
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlightDynamic xmlns="urn:airport:acdm:simulation:1" messageId="M-001" flightId="L-001" sourceVersion="1">
+  <Airport>SIM</Airport>
+  <FlightNo>MU1001</FlightNo>
+  <Direction>DEP</Direction>
+  <OperationDate>2026-12-03</OperationDate>
+  <Stand>A01</Stand>
+  <ScheduledAt>2026-12-03T09:45:00Z</ScheduledAt>
+  <Status>SCHEDULED</Status>
+</FlightDynamic>
