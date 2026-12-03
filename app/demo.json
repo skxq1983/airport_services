@@ -1,0 +1,237 @@
+{
+  "asOf": "2026-12-02T08:00:00+08:00",
+  "flights": [
+    {
+      "id": "F01",
+      "number": "演示101",
+      "date": "2026-12-02",
+      "direction": "arrival",
+      "stand": "A01",
+      "scheduledAt": "2026-12-02T10:00:00+08:00"
+    },
+    {
+      "id": "F02",
+      "number": "演示202",
+      "date": "2026-12-02",
+      "direction": "departure",
+      "stand": "B02",
+      "scheduledAt": "2026-12-02T12:00:00+08:00"
+    }
+  ],
+  "staff": [
+    {
+      "id": "P01",
+      "present": true,
+      "name": "保障员甲",
+      "team": "地服一组",
+      "stand": "A01",
+      "availableFrom": "2026-12-02T08:00:00+08:00",
+      "availableTo": "2026-12-02T18:00:00+08:00",
+      "skills": [
+        {
+          "role": "装卸",
+          "from": "2026-12-02T08:00:00+08:00",
+          "to": "2026-12-02T18:00:00+08:00"
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "P02",
+      "present": true,
+      "name": "保障员乙",
+      "team": "地服一组",
+      "stand": "A01",
+      "availableFrom": "2026-12-02T08:00:00+08:00",
+      "availableTo": "2026-12-02T18:00:00+08:00",
+      "skills": [
+        {
+          "role": "装卸",
+          "from": "2026-12-02T08:00:00+08:00",
+          "to": "2026-12-02T18:00:00+08:00"
+        },
+        {
+          "role": "监装",
+          "from": "2026-12-02T08:00:00+08:00",
+          "to": "2026-12-02T18:00:00+08:00"
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "P03",
+      "present": true,
+      "name": "保障员丙",
+      "team": "地服二组",
+      "stand": "B02",
+      "availableFrom": "2026-12-02T08:00:00+08:00",
+      "availableTo": "2026-12-02T18:00:00+08:00",
+      "skills": [
+        {
+          "role": "监装",
+          "from": "2026-12-02T08:00:00+08:00",
+          "to": "2026-12-02T18:00:00+08:00"
+        },
+        {
+          "role": "装卸",
+          "from": "2026-12-02T08:00:00+08:00",
+          "to": "2026-12-02T18:00:00+08:00"
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "P04",
+      "present": true,
+      "name": "保障员丁",
+      "team": "地服二组",
+      "stand": "B02",
+      "availableFrom": "2026-12-02T08:00:00+08:00",
+      "availableTo": "2026-12-02T18:00:00+08:00",
+      "skills": [
+        {
+          "role": "装卸",
+          "from": "2026-12-02T08:00:00+08:00",
+          "to": "2026-12-02T18:00:00+08:00"
+        }
+      ],
+      "absences": []
+    }
+  ],
+  "routes": [
+    {
+      "from": "A01",
+      "to": "A01",
+      "minutes": 0
+    },
+    {
+      "from": "A01",
+      "to": "B02",
+      "minutes": 15
+    },
+    {
+      "from": "B02",
+      "to": "A01",
+      "minutes": 15
+    },
+    {
+      "from": "B02",
+      "to": "B02",
+      "minutes": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "flightId": "F01",
+      "name": "到港行李卸载",
+      "stand": "A01",
+      "start": "2026-12-02T10:00:00+08:00",
+      "end": "2026-12-02T10:25:00+08:00",
+      "needs": {
+        "装卸": 2
+      },
+      "dependsOn": [],
+      "status": "planned",
+      "assignments": [],
+      "owner": "当班调度",
+      "handover": {},
+      "missingLimitPolicy": {
+        "arrival": "notApplicable",
+        "completion": "notApplicable"
+      }
+    },
+    {
+      "id": "T02",
+      "flightId": "F01",
+      "name": "卸载复核",
+      "stand": "A01",
+      "start": "2026-12-02T10:30:00+08:00",
+      "end": "2026-12-02T10:40:00+08:00",
+      "needs": {
+        "监装": 1
+      },
+      "dependsOn": [
+        "T01"
+      ],
+      "status": "planned",
+      "assignments": [],
+      "owner": "当班调度",
+      "handover": {},
+      "missingLimitPolicy": {
+        "arrival": "notApplicable",
+        "completion": "notApplicable"
+      }
+    },
+    {
+      "id": "T03",
+      "flightId": "F02",
+      "name": "出港行李装载",
+      "stand": "B02",
+      "start": "2026-12-02T11:00:00+08:00",
+      "end": "2026-12-02T11:30:00+08:00",
+      "needs": {
+        "装卸": 1,
+        "监装": 1
+      },
+      "dependsOn": [],
+      "status": "planned",
+      "assignments": [],
+      "owner": "当班调度",
+      "handover": {},
+      "missingLimitPolicy": {
+        "arrival": "notApplicable",
+        "completion": "notApplicable"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "ARR-BAG",
+      "name": "到港行李卸载",
+      "direction": "arrival",
+      "startOffsetMinutes": 0,
+      "endOffsetMinutes": 25,
+      "needs": {
+        "装卸": 2
+      },
+      "missingLimitPolicy": {
+        "arrival": "notApplicable",
+        "completion": "notApplicable"
+      }
+    },
+    {
+      "id": "ARR-CHECK",
+      "name": "卸载复核",
+      "direction": "arrival",
+      "startOffsetMinutes": 30,
+      "endOffsetMinutes": 40,
+      "needs": {
+        "监装": 1
+      },
+      "dependsOn": [
+        "ARR-BAG"
+      ],
+      "missingLimitPolicy": {
+        "arrival": "notApplicable",
+        "completion": "notApplicable"
+      }
+    },
+    {
+      "id": "DEP-BAG",
+      "name": "出港行李装载",
+      "direction": "departure",
+      "startOffsetMinutes": -60,
+      "endOffsetMinutes": -30,
+      "needs": {
+        "装卸": 1,
+        "监装": 1
+      },
+      "missingLimitPolicy": {
+        "arrival": "notApplicable",
+        "completion": "notApplicable"
+      }
+    }
+  ],
+  "history": []
+}

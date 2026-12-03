@@ -1,0 +1,33 @@
+{
+  "result": "通过",
+  "startedAt": "2026-12-02T16:29:30.150Z",
+  "completedAt": "2026-12-02T16:29:34.890Z",
+  "entry": "watch.cmd → operations/watch.cjs",
+  "runtime": "v24.23.0",
+  "scope": "临时演练数据库、独立本地端口；记录的恢复时间是本次观测值。",
+  "observations": [
+    {
+      "action": "从 Windows 值守入口启动独立演练班次",
+      "observed": "首个服务子进程就绪，固定回环端口健康检查返回 200 和 ok。"
+    },
+    {
+      "action": "确认演练作业的装卸分工",
+      "observed": "T01 的 P01 分工已提交并查回。",
+      "savedRevision": 1
+    },
+    {
+      "action": "仅终止已在本次独立守护日志中确认的首个服务子进程",
+      "observed": "同一守护进程重新拉起不同服务子进程，原端口恢复 200 和 ok。",
+      "observedRecoveryMs": 2315
+    },
+    {
+      "action": "重启后重新登录核对版本、逐人分工和受理记录",
+      "observed": "旧会话失效，重新登录后版本、T01 全部分工内容与重启前一致，原派工受理记录仍可查。",
+      "restoredRevision": 1
+    },
+    {
+      "action": "结束本次演练实例并清理临时数据",
+      "observed": "只退出本次守护入口及记录的服务子进程，临时目录已清除。"
+    }
+  ]
+}

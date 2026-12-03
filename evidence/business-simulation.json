@@ -1,0 +1,608 @@
+{
+  "title": "机场地勤保障分配业务模拟验证",
+  "version": "1.1.0",
+  "generatedAt": "2026-12-02T16:28:53.648Z",
+  "input": "匿名模拟数据",
+  "cases": 40,
+  "passed": 40,
+  "coverage": [
+    {
+      "id": "FR-01",
+      "title": "航段识别、作业生成与含糊通知认领",
+      "result": "PASS",
+      "cases": [
+        "S01",
+        "C01",
+        "C02",
+        "C03"
+      ]
+    },
+    {
+      "id": "FR-02",
+      "title": "岗位名额、作业时限及前序条件",
+      "result": "PASS",
+      "cases": [
+        "S02",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ]
+    },
+    {
+      "id": "FR-03",
+      "title": "人员在岗与岗位资格",
+      "result": "PASS",
+      "cases": [
+        "S03",
+        "A12",
+        "A13",
+        "C13"
+      ]
+    },
+    {
+      "id": "FR-04",
+      "title": "相邻作业、双向转场与插单保护",
+      "result": "PASS",
+      "cases": [
+        "S04",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A11",
+        "A14",
+        "C06",
+        "C08"
+      ]
+    },
+    {
+      "id": "FR-05",
+      "title": "候选解释、人工确认与换派",
+      "result": "PASS",
+      "cases": [
+        "S05",
+        "S12",
+        "A01",
+        "A03",
+        "A07",
+        "A09",
+        "A11",
+        "A13"
+      ]
+    },
+    {
+      "id": "FR-06",
+      "title": "分岗位缺额与到期回查",
+      "result": "PASS",
+      "cases": [
+        "S05",
+        "A08",
+        "A12",
+        "C04",
+        "C05"
+      ]
+    },
+    {
+      "id": "FR-07",
+      "title": "知悉、到场、实际进度及更正",
+      "result": "PASS",
+      "cases": [
+        "S02",
+        "S06",
+        "S12",
+        "A10",
+        "A15"
+      ]
+    },
+    {
+      "id": "FR-08",
+      "title": "航班改时及受影响分工",
+      "result": "PASS",
+      "cases": [
+        "S07",
+        "A14"
+      ]
+    },
+    {
+      "id": "FR-09",
+      "title": "待办换位及在办迁位分段",
+      "result": "PASS",
+      "cases": [
+        "S08",
+        "C06",
+        "C07",
+        "C08"
+      ]
+    },
+    {
+      "id": "FR-10",
+      "title": "缺勤、离岗与返岗复核",
+      "result": "PASS",
+      "cases": [
+        "S09"
+      ]
+    },
+    {
+      "id": "FR-11",
+      "title": "撤销、收尾和实际释放",
+      "result": "PASS",
+      "cases": [
+        "S06",
+        "A15",
+        "C09"
+      ]
+    },
+    {
+      "id": "FR-12",
+      "title": "跨班交接、收尾移交和改投",
+      "result": "PASS",
+      "cases": [
+        "S10",
+        "C05",
+        "C09",
+        "C10",
+        "C12",
+        "C13"
+      ]
+    },
+    {
+      "id": "FR-13",
+      "title": "按班核账、参与人次及迟报复核",
+      "result": "PASS",
+      "cases": [
+        "S11",
+        "C10",
+        "C11",
+        "C12"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "S01",
+      "requirements": "FR-01",
+      "name": "同号跨日、航段模板与重复通知",
+      "result": "PASS",
+      "evidence": {
+        "flights": 3,
+        "tasks": 5,
+        "repeatAdded": 0
+      }
+    },
+    {
+      "id": "S02",
+      "requirements": "FR-02、FR-07",
+      "name": "前序预计完成可备勤，实际完成方开工",
+      "result": "PASS",
+      "evidence": {
+        "actualStart": "2026-12-02T02:01:00.000Z",
+        "arrivedBeforeStart": true
+      }
+    },
+    {
+      "id": "S03",
+      "requirements": "FR-03",
+      "name": "资质有效期终点与专项限制",
+      "result": "PASS",
+      "evidence": {
+        "atExpiry": "通过",
+        "oneMinuteBeyond": "拒绝",
+        "wrongScope": "拒绝"
+      }
+    },
+    {
+      "id": "S04",
+      "requirements": "FR-04",
+      "name": "有向转场、既有后项与恰好到位",
+      "result": "PASS",
+      "evidence": {
+        "shortByMinutes": 2,
+        "exactDeadline": "通过",
+        "missingDirection": "待核"
+      }
+    },
+    {
+      "id": "S05",
+      "requirements": "FR-05、FR-06",
+      "name": "多人多岗、部分派工与原子换派",
+      "result": "PASS",
+      "evidence": {
+        "remainingSlots": 1,
+        "finalInspector": "P03",
+        "repeatedSeats": 0
+      }
+    },
+    {
+      "id": "S06",
+      "requirements": "FR-07、FR-11",
+      "name": "暂停、收尾、实际释放与重复反馈",
+      "result": "PASS",
+      "evidence": {
+        "cancelled": 1,
+        "actualRelease": "2026-12-02T02:12:00.000Z"
+      }
+    },
+    {
+      "id": "S07",
+      "requirements": "FR-08",
+      "name": "在办延迟影响后项，独立工作维持分工",
+      "result": "PASS",
+      "evidence": {
+        "delayMinutes": 5,
+        "unchangedWorker": "P04"
+      }
+    },
+    {
+      "id": "S08",
+      "requirements": "FR-09",
+      "name": "原机位已到场，改位再次核实可达",
+      "result": "PASS",
+      "evidence": {
+        "previousConfirmedStand": "A01",
+        "newStand": "B02",
+        "shortByMinutes": 14
+      }
+    },
+    {
+      "id": "S09",
+      "requirements": "FR-10",
+      "name": "缺勤波及两项，提前返岗保留替补",
+      "result": "PASS",
+      "evidence": {
+        "affectedTasks": 2,
+        "earlyReturn": "2026-12-02T02:50:00.000Z",
+        "replacement": "P04"
+      }
+    },
+    {
+      "id": "S10",
+      "requirements": "FR-12",
+      "name": "跨日执行分段与缺额责任分别接手",
+      "result": "PASS",
+      "evidence": {
+        "releasedAt": "2026-12-02T16:05:00.000Z",
+        "gapTransferredAt": "2026-12-02T16:08:00.000Z",
+        "taskCount": 2
+      }
+    },
+    {
+      "id": "S11",
+      "requirements": "FR-13",
+      "name": "班末快照保留当时认识，迟报另记",
+      "result": "PASS",
+      "evidence": {
+        "originalOpen": 1,
+        "reviewedDone": 1,
+        "actualFinish": "2026-12-02T02:24:00.000Z",
+        "registeredAt": "2026-12-02T16:28:53.455Z"
+      }
+    },
+    {
+      "id": "S12",
+      "requirements": "FR-05、FR-07",
+      "name": "班组只能查看和反馈授权分工",
+      "result": "PASS",
+      "evidence": {
+        "outsideTeamTasks": 0,
+        "ownTasks": 1
+      }
+    },
+    {
+      "id": "A01",
+      "name": "插单晚5分钟时守住既有分工",
+      "requirements": "FR-04、FR-05",
+      "result": "PASS",
+      "evidence": "09:45离开＋15分钟=10:00，晚于既有T03最迟09:55五分钟；禁止插单，T03仍为P01，原缺额及业务记录保持。"
+    },
+    {
+      "id": "A02",
+      "name": "恰好到位的插单可以确认",
+      "requirements": "FR-04",
+      "result": "PASS",
+      "evidence": "插单09:40完工，09:55恰好抵达B机位，两项各保留一名已派人员，余量为零。"
+    },
+    {
+      "id": "A03",
+      "name": "可派人选列出来程和去程的余量",
+      "requirements": "FR-04、FR-05",
+      "result": "PASS",
+      "evidence": "推荐同时返回来程余量80分钟、去程最早09:48到位及7分钟余量。查看依据不占名额。"
+    },
+    {
+      "id": "A04",
+      "name": "方向资料不全时保留待核",
+      "requirements": "FR-04",
+      "result": "PASS",
+      "evidence": "去程B→A缺失时保留待核；已知的A→B用时不会替代反向路线。"
+    },
+    {
+      "id": "A05",
+      "name": "未知与不适用分别办理",
+      "requirements": "FR-02",
+      "result": "PASS",
+      "evidence": "两个空时限均待核；明确09:18到位、人工确认无独立完工上限后方可正式派工。"
+    },
+    {
+      "id": "A06",
+      "name": "到位与完工上限分别判定",
+      "requirements": "FR-02",
+      "result": "PASS",
+      "evidence": "到位不设额外限制时仍需赶上09:20开工；完工上限09:44拒绝、09:45允许、撤掉时刻后恢复待核。"
+    },
+    {
+      "id": "A07",
+      "name": "存量账务和新增分工的时限核实",
+      "requirements": "FR-02、FR-05",
+      "result": "PASS",
+      "evidence": "旧库仍保留P01占位，并标记两项时限需核实。新导入和新增换派会被拒；补录明确时限后恢复正常。"
+    },
+    {
+      "id": "A08",
+      "name": "增加已有岗位人数并补专业岗位",
+      "requirements": "FR-02、FR-06",
+      "result": "PASS",
+      "evidence": "一名装卸已派时增为两名装卸加一名监装，原人保留；各缺一人，分别落实后两类缺口都归零。"
+    },
+    {
+      "id": "A09",
+      "name": "下调人数保留已派人员",
+      "requirements": "FR-02、FR-05",
+      "result": "PASS",
+      "evidence": "不能通过改人数挤掉已派人员；明确撤回P02后可将需求降至一人，P01始终有效。"
+    },
+    {
+      "id": "A10",
+      "name": "开工后保全原岗位事实",
+      "requirements": "FR-02、FR-07",
+      "result": "PASS",
+      "evidence": "已经现场到齐并开工时，调整岗位人数被拒；原名额、到场事实与开工时间完全保留。"
+    },
+    {
+      "id": "A11",
+      "name": "冲突仅影响有关人员",
+      "requirements": "FR-04、FR-05",
+      "result": "PASS",
+      "evidence": "无冲突的P02仍能承担插单，既有T03上的P01及确认时间保持原值。"
+    },
+    {
+      "id": "A12",
+      "name": "精确修订人员资格及可用时段",
+      "requirements": "FR-03、FR-06",
+      "result": "PASS",
+      "evidence": "资格缩至09:30后，恰于09:30结束的原席位保留，后项转待补；可用终点再缩至09:29时只移除P01，原确认与两次修订可追溯。"
+    },
+    {
+      "id": "A13",
+      "name": "未知与经核实无资格分别处置",
+      "requirements": "FR-03、FR-05",
+      "result": "PASS",
+      "evidence": "未报到、未核实资质、未核实时段均待核；已核实没有所需岗位资格明确不可派。补齐后可派，过期修订被拒绝。"
+    },
+    {
+      "id": "A14",
+      "name": "提前及延后的航班同步重核最晚到位",
+      "requirements": "FR-04、FR-08",
+      "result": "PASS",
+      "evidence": "航班提前10分钟时后项09:55到位同步变为09:45，插单不足15分钟；延后12分钟则余量7分钟。无关航段的窗口保持。"
+    },
+    {
+      "id": "A15",
+      "name": "整航段撤销区分在办、完成、共用和无关作业",
+      "requirements": "FR-07、FR-11",
+      "result": "PASS",
+      "evidence": "整航段撤销时，待办转撤销、在办转收尾、完工事实逐项保留。仍服务另一航段的共用作业保持，最后一个航段撤销后才处置；相同通知不会重复计数。"
+    },
+    {
+      "id": "C01",
+      "name": "同号跨运行日的通知认领、核实、去重",
+      "requirements": "FR-01",
+      "result": "PASS",
+      "evidence": {
+        "candidates": [
+          "F01",
+          "F-翌日"
+        ],
+        "linkedFlight": "F-翌日",
+        "unresolvedAtReceipt": "pending",
+        "unaffectedTask": "T01",
+        "unaffectedStaff": "P01",
+        "tasksBefore": 5,
+        "tasksAfter": 5
+      }
+    },
+    {
+      "id": "C02",
+      "name": "已失效的早发通知保留依据并销项",
+      "requirements": "FR-01",
+      "result": "PASS",
+      "evidence": {
+        "newerStand": "C03",
+        "disposition": "superseded",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "C03",
+      "name": "先有孤立通知，后有匹配航段并改派核对人",
+      "requirements": "FR-01",
+      "result": "PASS",
+      "evidence": {
+        "owner": "接班调度乙",
+        "laterMatched": "补录段",
+        "queueStatus": "resolved"
+      }
+    },
+    {
+      "id": "C04",
+      "name": "缺口定时回查、二次联系、补齐后再次打开",
+      "requirements": "FR-06",
+      "result": "PASS",
+      "evidence": {
+        "justBeforeDeadline": "scheduled",
+        "atDeadline": "due",
+        "contacts": 2,
+        "lastSeatConfirmation": "2026-12-02T08:39:00+08:00",
+        "reopenedMissing": 1
+      }
+    },
+    {
+      "id": "C05",
+      "name": "错误拟接手人撤回、到期缺口归接班人",
+      "requirements": "FR-06、FR-12",
+      "result": "PASS",
+      "evidence": {
+        "oldTargetBlocked": true,
+        "currentOwner": "接班调度乙",
+        "nextContactAt": "2026-12-02T08:35:00+08:00",
+        "remainingSeats": 2
+      }
+    },
+    {
+      "id": "C06",
+      "name": "执行中改位保留原段和途中段并校验方向",
+      "requirements": "FR-09、FR-04",
+      "result": "PASS",
+      "evidence": {
+        "source": {
+          "kind": "work",
+          "scopeShiftId": "本班",
+          "staffId": "P01",
+          "role": "装卸",
+          "stand": "A01",
+          "from": "2026-12-02T10:00:00+08:00",
+          "to": "2026-12-02T10:05:00+08:00",
+          "completedWork": "完成原位前舱卸载"
+        },
+        "transit": {
+          "kind": "travel",
+          "scopeShiftId": "本班",
+          "staffId": "P01",
+          "role": "装卸",
+          "fromStand": "A01",
+          "stand": "B02",
+          "from": "2026-12-02T10:05:00+08:00",
+          "to": "2026-12-02T10:20:00+08:00"
+        },
+        "newStand": "B02",
+        "originalStart": "2026-12-02T10:00:00+08:00",
+        "finished": "2026-12-02T10:35:00+08:00"
+      }
+    },
+    {
+      "id": "C07",
+      "name": "现场核实继续原位并留下依据",
+      "requirements": "FR-09",
+      "result": "PASS",
+      "evidence": {
+        "kept": "A01",
+        "reportedStand": "B02",
+        "decision": "现场确认货物仍在原位，需要原位清点",
+        "originalStart": "2026-12-02T10:00:00+08:00"
+      }
+    },
+    {
+      "id": "C08",
+      "name": "迁位余项导致后项晚一分钟时保护已派人员",
+      "requirements": "FR-04、FR-09",
+      "result": "PASS",
+      "evidence": {
+        "refusedWithOneMinuteShortage": true,
+        "remainingWorkEnds": "2026-12-02T10:34:00+08:00",
+        "nextAppointment": "2026-12-02T10:49:00+08:00"
+      }
+    },
+    {
+      "id": "C09",
+      "name": "收尾执行交接、错投改投与实际释放",
+      "requirements": "FR-11、FR-12",
+      "result": "PASS",
+      "evidence": {
+        "cancelledAt": "2026-12-02T10:02:00+08:00",
+        "transferAt": "2026-12-02T10:08:00+08:00",
+        "originalStaffEnd": "2026-12-02T10:08:00+08:00",
+        "actualRelease": "2026-12-02T10:22:00+08:00"
+      }
+    },
+    {
+      "id": "C10",
+      "name": "两班隔离结算、跨班交出、正式和到场人次",
+      "requirements": "FR-12、FR-13",
+      "result": "PASS",
+      "evidence": {
+        "early": {
+          "total": 1,
+          "done": 0,
+          "cancelled": 0,
+          "open": 1,
+          "gaps": 0,
+          "participantCount": 2,
+          "actualParticipantCount": 1
+        },
+        "outgoing": {
+          "total": 1,
+          "done": 0,
+          "cancelled": 0,
+          "open": 1,
+          "gaps": 0,
+          "participantCount": 2,
+          "actualParticipantCount": 1
+        },
+        "incoming": {
+          "total": 3,
+          "done": 1,
+          "cancelled": 0,
+          "open": 2,
+          "gaps": 3,
+          "participantCount": 1,
+          "actualParticipantCount": 1
+        },
+        "carriedTask": "T01",
+        "oldScope": "早班",
+        "receivingScope": "晚班",
+        "frozenTime": "2026-12-02T10:05:00+08:00"
+      }
+    },
+    {
+      "id": "C11",
+      "name": "旧库班次缺省归属和已存快照",
+      "requirements": "FR-13",
+      "result": "PASS",
+      "evidence": {
+        "legacySnapshotIntact": true,
+        "legacyDefaultScope": "本班",
+        "newRows": 3
+      }
+    },
+    {
+      "id": "C12",
+      "name": "原执行人到班末仍未接手，临时协调和实际接手分别生效",
+      "requirements": "FR-12、FR-13",
+      "result": "PASS",
+      "evidence": {
+        "shiftEnd": "2026-12-02T10:10:00+08:00",
+        "flaggedAt": "2026-12-02T10:10:00+08:00",
+        "temporaryOwner": "P03",
+        "nextCheck": "2026-12-02T10:16:00+08:00",
+        "acceptedAt": "2026-12-02T10:15:00+08:00",
+        "frozenOwner": "值班负责人",
+        "beforeAcceptanceParticipants": 1
+      }
+    },
+    {
+      "id": "C13",
+      "name": "临时协调人未到岗、回查超出班次及离岗后重新定责",
+      "requirements": "FR-03、FR-12",
+      "result": "PASS",
+      "evidence": {
+        "coordinators": [
+          "P03",
+          "P02"
+        ],
+        "executionConfirmed": false
+      }
+    }
+  ]
+}

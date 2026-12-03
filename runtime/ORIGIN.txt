@@ -1,0 +1,5 @@
+Official Node.js v24.23.0 Windows x64 distribution
+https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip
+Archive SHA-256: 7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772
+node.exe SHA-256: 1a86b01b32f129527aaf4226c334a8f75a0d318fd021c9f05112f3b8bac08c25
+License: see LICENSE in this directory.

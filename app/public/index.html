@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>机场地勤调度台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/workflows.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">↗</span><strong>机场地勤调度台</strong>
+        </div>
+        <nav id="nav" aria-label="主要导航"></nav>
+        <div id="account" class="account"></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><p class="loading">正在连接值班工作台…</p></main>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button class="icon-only" id="dialog-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <noscript>请启用浏览器脚本后使用调度台。</noscript>
+  </body>
+</html>

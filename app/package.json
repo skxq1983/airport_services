@@ -1,0 +1,14 @@
+{
+  "name": "ground-dispatch-pilot",
+  "version": "1.1.0",
+  "private": true,
+  "description": "机场地勤单科室调度与验证",
+  "engines": {
+    "node": ">=24.14.0 <25"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test",
+    "simulate": "node simulate.cjs"
+  }
+}
