@@ -8,15 +8,18 @@ import org.springframework.stereotype.Component;
 @Component
 class Eligibility {
     private final Store s;
-    Eligibility(Store s) {this.s=s;}
-    record Verdict(boolean eligible,String reason,Long idleMinutes) {
-        static Verdict no(String reason) {return new Verdict(false,reason,null);}
+    private final TravelSchedule travel;
+    Eligibility(Store s, TravelSchedule travel) {
+        this.s = s;
+        this.travel = travel;
     }
-    private Integer travel(String airport,String from,String to) {
-        if(from==null || to==null) return null;
-        var row=s.one("SELECT minutes_needed FROM transfer_time WHERE airport=? AND from_stand=? AND to_stand=?",airport,from,to);
-        return row==null?null:((Number)row.get("minutes_needed")).intValue();
+
+    record Verdict(boolean eligible, String reason, Long idleMinutes, List<DirectedTransfer.Leg> journeys) {
+        static Verdict no(String reason) {
+            return new Verdict(false, reason, null, List.of());
+        }
     }
+
     void lockSources(Map<String,Object> t,String person) {
         var ids=new TreeSet<String>();
         ids.add(text(t,"flight_id"));
@@ -91,24 +94,30 @@ class Eligibility {
             departure=time(prev,"end_at");
             origin=text(prev,"stand");
         }
-        Integer incoming=travel(airport,origin,stand);
-        if(incoming==null) return Verdict.no("进场方向通行时间待核 "+origin+"→"+stand);
-        LocalDateTime arrival=departure.plusMinutes(incoming);
-        if(arrival.isAfter(deadline)) return Verdict.no("前项至本项晚到 "+late(deadline,arrival)+" 分钟");
-        if(next!=null) {
-            if(stale(next)) return Verdict.no("后项已确认分工需先复核 "+next.get("task_id"));
-            Integer outgoing=travel(airport,stand,text(next,"stand"));
-            if(outgoing==null) return Verdict.no("至后项方向通行时间待核 "+stand+"→"+next.get("stand"));
-            LocalDateTime nextArrival=end.plusMinutes(outgoing),limit=time(next,"arrive_by");
-            if(nextArrival.isAfter(limit)) return Verdict.no("插单将使已确认后项 "+next.get("task_id")+" 晚到 "+late(limit,nextArrival)+" 分钟");
+        var journeys = new ArrayList<DirectedTransfer.Leg>();
+        var incoming = travel.resolve(airport, origin, stand, departure, deadline);
+        journeys.add(incoming);
+        if (!incoming.feasible()) {
+            String reason = incoming.arrivalAt() == null
+                ? "进场方向通行时间待核 " + origin + "→" + stand + "：" + incoming.condition()
+                : "前项至本项晚到 " + -incoming.marginMinutes() + " 分钟";
+            return new Verdict(false, reason, null, journeys);
+        }
+        if (next != null) {
+            if (stale(next)) return new Verdict(false, "后项已确认分工需先复核 " + next.get("task_id"), null, journeys);
+            var outgoing = travel.resolve(airport, stand, text(next,"stand"), end, time(next,"arrive_by"));
+            journeys.add(outgoing);
+            if (!outgoing.feasible()) {
+                String reason = outgoing.arrivalAt() == null
+                    ? "至后项方向通行时间待核 " + stand + "→" + next.get("stand") + "：" + outgoing.condition()
+                    : "插单将使已确认后项 " + next.get("task_id") + " 晚到 " + -outgoing.marginMinutes() + " 分钟";
+                return new Verdict(false, reason, null, journeys);
+            }
         }
         if((prev==null || time(prev,"end_at").isBefore(time(roster,"start_at"))) &&
             s.one("SELECT person_id FROM idle_basis WHERE person_id=? AND roster_start=? AND shift_start_known=FALSE",person,roster.get("start_at"))!=null)
-            return new Verdict(true,"可用时段和到位条件已核实，班次起点缺失，优选次序待核",null);
-        return new Verdict(true,"在岗、资格、前后占用和双向转场均满足",Duration.between(departure,start).toMinutes());
-    }
-    private static long late(LocalDateTime limit,LocalDateTime arrival) {
-        return (Duration.between(limit,arrival).getSeconds()+59)/60;
+            return new Verdict(true,"可用时段和到位条件已核实，班次起点缺失，优选次序待核",null,journeys);
+        return new Verdict(true,"在岗、资格、前后占用和双向转场均满足",Duration.between(departure,start).toMinutes(),journeys);
     }
     private static boolean stale(Map<String,Object> row) {
         return row.get("review_reason")!=null || version(row,"revision")!=version(row,"flight_revision");
@@ -120,6 +129,7 @@ class Eligibility {
             var item=new LinkedHashMap<String,Object>();
             item.put("personId",p.get("person_id"));item.put("personName",p.get("person_name"));
             item.put("eligible",v.eligible());item.put("reason",v.reason());item.put("idleMinutes",v.idleMinutes());
+            item.put("journeys",v.journeys());
             items.add(item);
         }
         items.sort(Comparator.<Map<String,Object>,Boolean>comparing(i->(Boolean)i.get("eligible"),Comparator.reverseOrder())

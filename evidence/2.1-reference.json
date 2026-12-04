@@ -1,0 +1,167 @@
+{
+  "reports": [
+    {
+      "id": "01-roster-overlap",
+      "rows": 0
+    },
+    {
+      "id": "02-roster-qualification",
+      "rows": 0
+    },
+    {
+      "id": "03-qualification-expiry",
+      "rows": 0
+    },
+    {
+      "id": "04-absence-overlap",
+      "rows": 0
+    },
+    {
+      "id": "05-unknown-idle",
+      "rows": 0
+    },
+    {
+      "id": "06-stand-qualification",
+      "rows": 0
+    },
+    {
+      "id": "07-active-crew-absent",
+      "rows": 0
+    },
+    {
+      "id": "08-missing-roster",
+      "rows": 0
+    },
+    {
+      "id": "09-roles-uncovered",
+      "rows": 0
+    },
+    {
+      "id": "10-rule-version-overlap",
+      "rows": 0
+    },
+    {
+      "id": "11-role-timing",
+      "rows": 0
+    },
+    {
+      "id": "12-finish-limit",
+      "rows": 0
+    },
+    {
+      "id": "13-rule-capacity",
+      "rows": 2
+    },
+    {
+      "id": "14-predecessor-timing",
+      "rows": 0
+    },
+    {
+      "id": "15-external-condition",
+      "rows": 0
+    },
+    {
+      "id": "16-current-closures",
+      "rows": 0
+    },
+    {
+      "id": "17-overlapping-notices",
+      "rows": 0
+    },
+    {
+      "id": "18-station-pairs",
+      "rows": 0
+    },
+    {
+      "id": "19-confirmed-overlap",
+      "rows": 0
+    },
+    {
+      "id": "20-shared-flights",
+      "rows": 0
+    },
+    {
+      "id": "21-ungenerated",
+      "rows": 0
+    },
+    {
+      "id": "22-intake-backlog",
+      "rows": 0
+    },
+    {
+      "id": "23-unverified-stand",
+      "rows": 0
+    },
+    {
+      "id": "24-decisions-review",
+      "rows": 0
+    },
+    {
+      "id": "25-unowned-gaps",
+      "rows": 1
+    },
+    {
+      "id": "26-overdue-gaps",
+      "rows": 1
+    },
+    {
+      "id": "27-open-handover",
+      "rows": 0
+    },
+    {
+      "id": "28-shift-reconciliation",
+      "rows": 1
+    },
+    {
+      "id": "29-snapshot-register",
+      "rows": 0
+    },
+    {
+      "id": "30-reassignment",
+      "rows": 3
+    }
+  ],
+  "schemas": [
+    "PEOPLE",
+    "ROSTER",
+    "QUALIFICATIONS",
+    "STANDS",
+    "BASIS",
+    "TRANSIT",
+    "NOTICES",
+    "TEMPLATES",
+    "LIMITS",
+    "PREREQUISITES"
+  ],
+  "importReceipt": {
+    "type": "PEOPLE",
+    "inserted": 1,
+    "updated": 0,
+    "reason": "",
+    "identical": 0,
+    "checkedAssignments": 0,
+    "committed": true,
+    "preview": "da85e74ec91b5eb8b21c6d62d21295e5a0682b6324832621a54411a9ed2cc225",
+    "rows": [
+      {
+        "line": 2,
+        "result": "已登记"
+      }
+    ]
+  },
+  "verified": [
+    "preview rolls back",
+    "repeat commit",
+    "no overwrite",
+    "csv errors",
+    "foreign key",
+    "interval order",
+    "rule cycle",
+    "stale preview",
+    "viewer forbidden",
+    "steward scope",
+    "date bound",
+    "controlled correction",
+    "read back receipt"
+  ]
+}

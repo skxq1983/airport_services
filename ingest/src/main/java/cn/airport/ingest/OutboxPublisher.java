@@ -24,9 +24,14 @@ public class OutboxPublisher {
     private final TransactionTemplate transactions;
     private final RabbitTemplate rabbit;
     private final FlightStore store;
+    private final int maxAttempts;
+    private final tools.jackson.databind.ObjectMapper json;
 
-    public OutboxPublisher(JdbcTemplate db, TransactionTemplate transactions, RabbitTemplate rabbit, FlightStore store) {
-        this.db=db; this.transactions=transactions; this.rabbit=rabbit; this.store=store;
+    public OutboxPublisher(JdbcTemplate db, TransactionTemplate transactions, RabbitTemplate rabbit, FlightStore store,
+            tools.jackson.databind.ObjectMapper json,@org.springframework.beans.factory.annotation.Value("${intake.max-attempts:0}") int maxAttempts) {
+        this.db=db; this.transactions=transactions; this.rabbit=rabbit; this.store=store;this.json=json;
+        if (maxAttempts<0 || maxAttempts>10000) throw new IllegalArgumentException("Invalid delivery attempt limit");
+        this.maxAttempts=maxAttempts;
     }
 
     @Scheduled(fixedDelayString="${OUTBOX_POLL_MS:250}")
@@ -42,10 +47,10 @@ public class OutboxPublisher {
             } catch (Exception ex) {
                 int delay=Math.min(60,1<<Math.min(6,item.attempts()));
                 db.update("""
-                    UPDATE outbox SET state='PENDING',lease_id=NULL,last_error=?,
+                    UPDATE outbox SET state=?,lease_id=NULL,last_error=?,
                         available_at=TIMESTAMPADD(SECOND,?,UTC_TIMESTAMP(6))
                     WHERE event_id=? AND lease_id=?
-                    """,ex.getClass().getSimpleName(),delay,item.eventId(),item.leaseId());
+                    """,maxAttempts>0 && item.attempts()>=maxAttempts?"HELD":"PENDING",ex.getClass().getSimpleName(),delay,item.eventId(),item.leaseId());
                 log.warn("Publish pending eventId={} attempts={} cause={}",item.eventId(),item.attempts(),ex.getClass().getSimpleName());
                 break;
             }
@@ -70,16 +75,29 @@ public class OutboxPublisher {
 
     private void publish(Pending item) throws Exception {
         // Event and airport identifiers come from UUIDs and restricted ASCII protocol identifiers.
-        String json="""
-            {"schemaVersion":1,"eventId":"%s","flightId":"%s","legRevision":%d,"airport":"%s"}
-            """.formatted(item.eventId(),item.flightId(),item.revision(),item.airport()).strip();
+        var facts=db.queryForMap("""
+            SELECT e.message_id,e.source_version,r.content_hash,
+                DATE_FORMAT(COALESCE(e.estimated_at,e.scheduled_at),'%Y-%m-%dT%H:%i:%s.%fZ') AS business_at
+            FROM flight_event e JOIN acdm_receipt r ON r.message_id=e.message_id
+            WHERE e.event_id=? AND e.flight_id=? AND e.airport=?
+            """,item.eventId(),item.flightId(),item.airport());
+        var envelope=new java.util.LinkedHashMap<String,Object>();
+        envelope.put("schemaVersion",2);
+        envelope.put("eventId",item.eventId());
+        envelope.put("flightId",item.flightId());
+        envelope.put("legRevision",item.revision());
+        envelope.put("airport",item.airport());
+        envelope.put("sourceMessage",facts.get("message_id"));
+        envelope.put("sourceVersion",facts.get("source_version"));
+        envelope.put("contentSha256",facts.get("content_hash"));
+        envelope.put("businessAt",facts.get("business_at"));
         MessageProperties props=new MessageProperties();
         props.setMessageId(item.eventId());
         props.setContentType("application/json");
         props.setContentEncoding("UTF-8");
         props.setDeliveryMode(MessageDeliveryMode.PERSISTENT);
         CorrelationData correlation=new CorrelationData(item.leaseId());
-        Message message=new Message(json.getBytes(StandardCharsets.UTF_8),props);
+        Message message=new Message(json.writeValueAsBytes(envelope),props);
         rabbit.send("", IngestApplication.FLIGHT_QUEUE,message,correlation);
         CorrelationData.Confirm confirm=correlation.getFuture().get(8,TimeUnit.SECONDS);
         if (!confirm.ack() || correlation.getReturned()!=null) throw new IllegalStateException("not routed and confirmed");

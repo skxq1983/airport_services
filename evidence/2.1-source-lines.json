@@ -1,0 +1,511 @@
+{
+  "services": {
+    "ingest": 959,
+    "engine": 2316,
+    "web": 6771
+  },
+  "files": 100,
+  "total": 10046,
+  "detail": {
+    "engine/db/engine.sql": {
+      "service": "engine",
+      "lines": 115,
+      "sha256": "fa6fa3602be12a1c6b6334165424e86bff445dfa8b5e2c5f7adf18d8a4051225"
+    },
+    "engine/db/migrations/002_transfer_window.sql": {
+      "service": "engine",
+      "lines": 15,
+      "sha256": "a4672a22baa21c065efd33f89e5b11691cb589e0c93aa52d874ae73100b560a3"
+    },
+    "engine/db/migrations/003_reference_steward.sql": {
+      "service": "engine",
+      "lines": 9,
+      "sha256": "440942b1d49e8e8f2bd219c62a1e88e6d19ca1a9bc1fed415144a576fd97a309"
+    },
+    "engine/src/main/java/cn/airport/engine/CandidateEvidence.java": {
+      "service": "engine",
+      "lines": 121,
+      "sha256": "11a3e1eeac3da77bacd86869b953bc1cceb7ffc8a74b62892ca3afe0f9a48591"
+    },
+    "engine/src/main/java/cn/airport/engine/CommandService.java": {
+      "service": "engine",
+      "lines": 145,
+      "sha256": "994715506963260a9fb842cdd27097678ffd1487b602d5e3e8f33390b09e86c1"
+    },
+    "engine/src/main/java/cn/airport/engine/DirectedTransfer.java": {
+      "service": "engine",
+      "lines": 70,
+      "sha256": "45c053c9a3fb17466fd6b7f72437e3d3f604116967f70a07d674e5c423cc1c6b"
+    },
+    "engine/src/main/java/cn/airport/engine/DomainError.java": {
+      "service": "engine",
+      "lines": 8,
+      "sha256": "183d7117e1f4ddf19d5ed4585740107cdb00cb2a71ce83b2be90e89aca03846f"
+    },
+    "engine/src/main/java/cn/airport/engine/Eligibility.java": {
+      "service": "engine",
+      "lines": 135,
+      "sha256": "d3d2fc0b9b24f1c924c005710b25280854d5144fc3b7ccfa536432057944408d"
+    },
+    "engine/src/main/java/cn/airport/engine/EngineApi.java": {
+      "service": "engine",
+      "lines": 116,
+      "sha256": "ab4fa8fa9c0f6417ce1a1a10f21d89d093ce848c80b62517c717d8c8ffcb997c"
+    },
+    "engine/src/main/java/cn/airport/engine/EngineApplication.java": {
+      "service": "engine",
+      "lines": 19,
+      "sha256": "24fc7fbfdf49401fef84846a5bc8d5452084679c5f66acb311d1c984de7f78b7"
+    },
+    "engine/src/main/java/cn/airport/engine/FlightConsumer.java": {
+      "service": "engine",
+      "lines": 64,
+      "sha256": "5c1aae32ddad9fea6ab116f2fed4241fe4c54557b7e3e2383d0aec55bc109a8e"
+    },
+    "engine/src/main/java/cn/airport/engine/FlightProcessor.java": {
+      "service": "engine",
+      "lines": 168,
+      "sha256": "0e8789e573b6640f2d8508585f49cc28816a9bcfa9a90cf5481ea10e0161b5fd"
+    },
+    "engine/src/main/java/cn/airport/engine/Ledger.java": {
+      "service": "engine",
+      "lines": 63,
+      "sha256": "4a5e5c81cd8d24e5feceeba161ae01ab70d265f1b63dd5b69f255faf6bdd969b"
+    },
+    "engine/src/main/java/cn/airport/engine/ReferenceBatch.java": {
+      "service": "engine",
+      "lines": 57,
+      "sha256": "8eddf3d9b352f620cb3904aeae273f32a30b4827877fd7d8e29070626e82f374"
+    },
+    "engine/src/main/java/cn/airport/engine/ReferenceCorrection.java": {
+      "service": "engine",
+      "lines": 85,
+      "sha256": "e2e7d254f0b4d6c6ad308700e5e92c40bf6fbdd591b6ddfc631d15be28f4146b"
+    },
+    "engine/src/main/java/cn/airport/engine/ReferenceCsv.java": {
+      "service": "engine",
+      "lines": 87,
+      "sha256": "be69ec328a88360ed2ce4023dcfc85e0c7e5d030c1928f56013123df5a1a1679"
+    },
+    "engine/src/main/java/cn/airport/engine/ReferenceField.java": {
+      "service": "engine",
+      "lines": 83,
+      "sha256": "bb32591b5a64c438f2cbfe466c28d3dbb7baf3ff833323c5e1731f594d7b005e"
+    },
+    "engine/src/main/java/cn/airport/engine/ReferenceMaintenance.java": {
+      "service": "engine",
+      "lines": 180,
+      "sha256": "a5cfa2bdb1555b00c1be4c1e4d8cb0d72ef66f87bed223a7f08a08b0fb982a2c"
+    },
+    "engine/src/main/java/cn/airport/engine/ReferenceRepository.java": {
+      "service": "engine",
+      "lines": 105,
+      "sha256": "852f2acff3197808bc911ac36b6459ff08d5ec6d869d79b3e56bcbd0a8c864a4"
+    },
+    "engine/src/main/java/cn/airport/engine/ReferenceType.java": {
+      "service": "engine",
+      "lines": 72,
+      "sha256": "b4b08ed88e336cb87fbdd8dda35e6e1e76dc61d659afb237aa751494bf2ba90d"
+    },
+    "engine/src/main/java/cn/airport/engine/ShiftComparison.java": {
+      "service": "engine",
+      "lines": 142,
+      "sha256": "31dee5b714d4fc546e6e81d7ac1a9de2baaf422290a4990c0b3dc7e1d85d4607"
+    },
+    "engine/src/main/java/cn/airport/engine/ShiftHandover.java": {
+      "service": "engine",
+      "lines": 111,
+      "sha256": "da96609c1fb4512a92c29797db76664faf276d49044828a4b16f80537e487cf9"
+    },
+    "engine/src/main/java/cn/airport/engine/ShiftPreview.java": {
+      "service": "engine",
+      "lines": 120,
+      "sha256": "584c0d0a119ba9be429b051015c8f24a81ea81213d286013d1e2f25459a8b72a"
+    },
+    "engine/src/main/java/cn/airport/engine/Store.java": {
+      "service": "engine",
+      "lines": 49,
+      "sha256": "38e54a3d7886501e9ebb71daf7127f6c3f61687192e5e7078c08879fce92002b"
+    },
+    "engine/src/main/java/cn/airport/engine/TemplateIntegrity.java": {
+      "service": "engine",
+      "lines": 98,
+      "sha256": "472a83daccf8752ca9765b707fdb5e4eef3d5e25d3b28a20d048b8ad6ddd5a69"
+    },
+    "engine/src/main/java/cn/airport/engine/TravelSchedule.java": {
+      "service": "engine",
+      "lines": 39,
+      "sha256": "2aa9973c7869f6a877fe34a4de2412128b687df7ab36aa7a0760ed17a0e4f16b"
+    },
+    "engine/src/main/java/cn/airport/engine/Values.java": {
+      "service": "engine",
+      "lines": 40,
+      "sha256": "ab45021686eb5143c3d8ddddf541ade42d436c88312f369f0ecd83b3b604e9d0"
+    },
+    "ingest/db/ingest.sql": {
+      "service": "ingest",
+      "lines": 93,
+      "sha256": "a560be79c0cd549b8525b8e9ffba7d27a05bcc3c61d812bf062f61ebfccf142e"
+    },
+    "ingest/db/migrations/001_dispatch_review.sql": {
+      "service": "ingest",
+      "lines": 18,
+      "sha256": "e15e6f41936ffe8f5a6a579389d6cb0a19f5d6833342727ded80bd63a79c3883"
+    },
+    "ingest/db/migrations/002_delivery_operations.sql": {
+      "service": "ingest",
+      "lines": 12,
+      "sha256": "faba4b642eca054b1a3bdcf37d019c2450f51959c24c350fa9af230e28fec58c"
+    },
+    "ingest/src/main/java/cn/airport/ingest/DeliveryOperations.java": {
+      "service": "ingest",
+      "lines": 122,
+      "sha256": "e6c171587fb2d3d7cfc801ea6d9e16c33a34bff0e32cd09af013f9013bbc9229"
+    },
+    "ingest/src/main/java/cn/airport/ingest/FlightBatch.java": {
+      "service": "ingest",
+      "lines": 126,
+      "sha256": "ebbf9347d2db06c4ae3024355ef82aa5a8ffa5118edddef3094e2f9ad4729c36"
+    },
+    "ingest/src/main/java/cn/airport/ingest/FlightMessage.java": {
+      "service": "ingest",
+      "lines": 113,
+      "sha256": "3a4a8c8b283b4c361074245a914c3ba26500e9eb39d83c9792f49e4e2ca909db"
+    },
+    "ingest/src/main/java/cn/airport/ingest/FlightStore.java": {
+      "service": "ingest",
+      "lines": 184,
+      "sha256": "413759f0fa6a53fd6178aa049933a32339404a5fb2ea79a82f6d05bee98d0b12"
+    },
+    "ingest/src/main/java/cn/airport/ingest/IngestApplication.java": {
+      "service": "ingest",
+      "lines": 19,
+      "sha256": "810fea004b099b526224e35ebc9005811b5656aeec47676d8625f90037b0208f"
+    },
+    "ingest/src/main/java/cn/airport/ingest/IngressController.java": {
+      "service": "ingest",
+      "lines": 86,
+      "sha256": "ddc637f8a90bc7ca302f83b2107093d362bc8932362a6c78f4d8506920a33b4c"
+    },
+    "ingest/src/main/java/cn/airport/ingest/OutboxPublisher.java": {
+      "service": "ingest",
+      "lines": 112,
+      "sha256": "4dcd5a75f5521d9c3bb4282545da9313bf4aace6d1302a21e56bcaee0dcb67f7"
+    },
+    "ingest/src/main/java/cn/airport/ingest/SourceReceipts.java": {
+      "service": "ingest",
+      "lines": 74,
+      "sha256": "4e3af9bf9a20d438be7ae1fcdfc2ede2dba60ae073819ba8df9061828b9563d3"
+    },
+    "web/frontend/index.html": {
+      "service": "web",
+      "lines": 2,
+      "sha256": "c85b42f0bfe758afb2e5a8c21a91b5299a0f519dc5be012d4328c4ea585f112f"
+    },
+    "web/frontend/src/App.vue": {
+      "service": "web",
+      "lines": 1161,
+      "sha256": "10fa2d372626f218b52c385facade60b66cb0b60d5824ab9034a3187648f922c"
+    },
+    "web/frontend/src/CandidateCompare.vue": {
+      "service": "web",
+      "lines": 357,
+      "sha256": "687b97c7f49247c195ffdfd02509b9b2e5aa79399b4048c1905832f7ee80f404"
+    },
+    "web/frontend/src/ColumnMapping.vue": {
+      "service": "web",
+      "lines": 233,
+      "sha256": "ea0e77529c3183936e30ce90a50dfaee2535cb6ca6eb579a91239af39b2cbee1"
+    },
+    "web/frontend/src/CrewDay.vue": {
+      "service": "web",
+      "lines": 349,
+      "sha256": "63c9fecc407bff1172d76413feb2785579a49fe3c3ed54b94c07d29ed3764d78"
+    },
+    "web/frontend/src/DeliveryBoard.vue": {
+      "service": "web",
+      "lines": 443,
+      "sha256": "44572a9a301dca2cffbe71ece6e16d6de330adc5769a658b581a16d9dd9175d9"
+    },
+    "web/frontend/src/FlightTrace.vue": {
+      "service": "web",
+      "lines": 195,
+      "sha256": "25a4b58a52e26df54d8e139428cb642d91c521da38dbd208f54d860de191e81a"
+    },
+    "web/frontend/src/HandoverDesk.vue": {
+      "service": "web",
+      "lines": 380,
+      "sha256": "f409d8419018d5f22a2a4623944509ab311c3934063eea4c0589609bcf13485c"
+    },
+    "web/frontend/src/JourneyDetails.vue": {
+      "service": "web",
+      "lines": 71,
+      "sha256": "acf001034bdca3ad8f0e2312c6aec80137cb5896a365e1e90b672b71589db386"
+    },
+    "web/frontend/src/LedgerCompare.vue": {
+      "service": "web",
+      "lines": 311,
+      "sha256": "887714fd4ae7c6da8d0f48ad4bd25125ab060c00a3cd4d51fb0a0899783ad990"
+    },
+    "web/frontend/src/ReadinessDesk.vue": {
+      "service": "web",
+      "lines": 232,
+      "sha256": "778a9dadf9eeb868d92bbdef337b55cb758abd70bcad0f3d5ac5311f1eda78fc"
+    },
+    "web/frontend/src/ReferenceImport.vue": {
+      "service": "web",
+      "lines": 344,
+      "sha256": "020ea5820c4f5e632c2597a46b40cc602b2c8f8102d1bc38ed791285f2829646"
+    },
+    "web/frontend/src/RoadBuilder.vue": {
+      "service": "web",
+      "lines": 177,
+      "sha256": "10f44eb9350fc447bfbefe04baf851a5d91dbc640fe4425c532273ea237546ed"
+    },
+    "web/frontend/src/RotationBuilder.vue": {
+      "service": "web",
+      "lines": 186,
+      "sha256": "058334528bf55074bb4fc326ab3fd007e5f9b53cd280988dfedd1d21921e56e4"
+    },
+    "web/frontend/src/ShiftPreview.vue": {
+      "service": "web",
+      "lines": 114,
+      "sha256": "dcb6cf241d85e87b4735c00d48106afe882d6da68a11f9b6ddf72cb3f79fdf9f"
+    },
+    "web/frontend/src/airportFiles.ts": {
+      "service": "web",
+      "lines": 246,
+      "sha256": "bc4b4b2c3f1a98556872c590c0e4663c58091a3a52b64b08cf057b47e26152e4"
+    },
+    "web/frontend/src/api.ts": {
+      "service": "web",
+      "lines": 192,
+      "sha256": "ab2ebb40569cf05250c937db0b3785e2425a88dbd37271293a462a0632823e58"
+    },
+    "web/frontend/src/main.ts": {
+      "service": "web",
+      "lines": 4,
+      "sha256": "376d6b79d3eb52d0193d316f5b32e23251fc6d54ff0fa84094a3552e28e1286b"
+    },
+    "web/frontend/src/roadNetwork.ts": {
+      "service": "web",
+      "lines": 210,
+      "sha256": "e05e698f5d5963af82bb0051fbf3fed07aff3f42f8a1e14f023db14413334bdb"
+    },
+    "web/frontend/src/rotation.ts": {
+      "service": "web",
+      "lines": 262,
+      "sha256": "7aaa6f52053bdded81c21ee537f06968f61f247e38dea104c71de25ce201fee8"
+    },
+    "web/frontend/src/style.css": {
+      "service": "web",
+      "lines": 1,
+      "sha256": "50f7b43bb06ae5490742eca68416d7caa90cc1a5425cb48d082c3d1cd2dececa"
+    },
+    "web/src/main/java/cn/airport/web/Access.java": {
+      "service": "web",
+      "lines": 80,
+      "sha256": "4c551cef6735b8e960ab60bfe831d2edffa979a86ff80be42e83dcf17163bf9a"
+    },
+    "web/src/main/java/cn/airport/web/CrewDay.java": {
+      "service": "web",
+      "lines": 144,
+      "sha256": "0db3c2697a21eb79b37275d0a41fbd88201b144e74203a6411542b5afcee265d"
+    },
+    "web/src/main/java/cn/airport/web/CursorCodec.java": {
+      "service": "web",
+      "lines": 38,
+      "sha256": "fd02ccc419e401a0d22962d8094931ae3c904af71ea22e6cb380267ea9a99bdc"
+    },
+    "web/src/main/java/cn/airport/web/DeliveryBoard.java": {
+      "service": "web",
+      "lines": 102,
+      "sha256": "b1e9c5b9082ef30ab826f7b4c24ca01239f1b42d1b2f1320d800ee2664f7aa6b"
+    },
+    "web/src/main/java/cn/airport/web/DispatchApi.java": {
+      "service": "web",
+      "lines": 165,
+      "sha256": "e8aa51e84dc1264b4e1d38bf6ccaf9d5adeb27966c8171045ea0963f3181bb91"
+    },
+    "web/src/main/java/cn/airport/web/DutyIntervals.java": {
+      "service": "web",
+      "lines": 63,
+      "sha256": "8e5d36517a458246d8ca2fcb811275f6f49a33c3acbfa9d329aa7ae98e671706"
+    },
+    "web/src/main/java/cn/airport/web/FlightTrace.java": {
+      "service": "web",
+      "lines": 110,
+      "sha256": "6805d6166787f287b195b6e8b07f94f1b0624649f4c95afcb835a4dd92012557"
+    },
+    "web/src/main/java/cn/airport/web/ReadModel.java": {
+      "service": "web",
+      "lines": 175,
+      "sha256": "7a64383578523170b2cefba0d6787d8c2f11477779030818328f4bf14a455a0d"
+    },
+    "web/src/main/java/cn/airport/web/ReadinessDesk.java": {
+      "service": "web",
+      "lines": 114,
+      "sha256": "ca9964bd1d5a7b0e570a65362aa445605508ae78c1db49623df752c44de4fefd"
+    },
+    "web/src/main/java/cn/airport/web/SessionController.java": {
+      "service": "web",
+      "lines": 30,
+      "sha256": "2ba4ed25338c97594b1d955e118f2719444a29987ebf872915a6b43af45dff43"
+    },
+    "web/src/main/java/cn/airport/web/WebApplication.java": {
+      "service": "web",
+      "lines": 9,
+      "sha256": "9ce3c60b4e13ca8a07ba6cee2f58678adf3b9c6e80b9fd92725688b38ea0ea3f"
+    },
+    "web/src/main/resources/readiness/01-roster-overlap.sql": {
+      "service": "web",
+      "lines": 10,
+      "sha256": "9c63cca9e0e6805458978f30b3e674f2bae1f42bfcc31f95ed7d051927cb5348"
+    },
+    "web/src/main/resources/readiness/02-roster-qualification.sql": {
+      "service": "web",
+      "lines": 12,
+      "sha256": "3b2bddf15272cca180cccca0498f408166be5ce944ca36f8825aabef015fbd95"
+    },
+    "web/src/main/resources/readiness/03-qualification-expiry.sql": {
+      "service": "web",
+      "lines": 11,
+      "sha256": "4a28ca6950cbb29bc7ff7d7f57159cf283420a9b7768da69f0adfc30391cc908"
+    },
+    "web/src/main/resources/readiness/04-absence-overlap.sql": {
+      "service": "web",
+      "lines": 12,
+      "sha256": "6700c845b56433e4bd8d900585b6befc762fc65c7a6f25a7f00809ec1d8e2149"
+    },
+    "web/src/main/resources/readiness/05-unknown-idle.sql": {
+      "service": "web",
+      "lines": 8,
+      "sha256": "98a1ed8a13f589102f6d1601f37e48da6b67b44c02d7f60ddd3048249797aefc"
+    },
+    "web/src/main/resources/readiness/06-stand-qualification.sql": {
+      "service": "web",
+      "lines": 7,
+      "sha256": "80595d37ad25282f42642fa2c0da02510780c8bf2b776f8e465b1c145c74a3b7"
+    },
+    "web/src/main/resources/readiness/07-active-crew-absent.sql": {
+      "service": "web",
+      "lines": 11,
+      "sha256": "7d817e2d5fc916ed4cb82f91a19a3dbb4ea665b297bea1efed00bd78a37dc0e5"
+    },
+    "web/src/main/resources/readiness/08-missing-roster.sql": {
+      "service": "web",
+      "lines": 13,
+      "sha256": "33c28787cbd5752c66d7e525877181b2b8e65481113e1e6827874cd46c6c57b6"
+    },
+    "web/src/main/resources/readiness/09-roles-uncovered.sql": {
+      "service": "web",
+      "lines": 19,
+      "sha256": "2c3da81e6cebc6dbd9aee06fc1f12bd8d740ea96fb1eaeaedf1008fda289a387"
+    },
+    "web/src/main/resources/readiness/10-rule-version-overlap.sql": {
+      "service": "web",
+      "lines": 12,
+      "sha256": "b886f7735dd579bfc50250f65f77000abefb24994101d73d52fa977287097e51"
+    },
+    "web/src/main/resources/readiness/11-role-timing.sql": {
+      "service": "web",
+      "lines": 13,
+      "sha256": "0810e3100c76d4151522811ed109a41d610aef49f340226076eef9d9c1423908"
+    },
+    "web/src/main/resources/readiness/12-finish-limit.sql": {
+      "service": "web",
+      "lines": 9,
+      "sha256": "8d63e180dcc7d2c8dff4059a683c83f906d8f939ef003c4b09ec5fae47dd2b16"
+    },
+    "web/src/main/resources/readiness/13-rule-capacity.sql": {
+      "service": "web",
+      "lines": 6,
+      "sha256": "bf111418d0d20263dca7eed5571af867f6a5b569110437bb7d5706fddb16d435"
+    },
+    "web/src/main/resources/readiness/14-predecessor-timing.sql": {
+      "service": "web",
+      "lines": 10,
+      "sha256": "1db556600267d02fe28df3ab210154dc1ae6397ea2f20bbf4344198174d0bb62"
+    },
+    "web/src/main/resources/readiness/15-external-condition.sql": {
+      "service": "web",
+      "lines": 10,
+      "sha256": "ccbb7c36edf7c166b316c4cdff8b6ae1a6b6a51c4425d2306b0e9b8427e398f9"
+    },
+    "web/src/main/resources/readiness/16-current-closures.sql": {
+      "service": "web",
+      "lines": 7,
+      "sha256": "38a967d8cd3c2fb53d1c45d9c8f1f645ef3ba457579db1efefd4486687ccf039"
+    },
+    "web/src/main/resources/readiness/17-overlapping-notices.sql": {
+      "service": "web",
+      "lines": 8,
+      "sha256": "ed12bab2618935afc5c95fc827c0af83ae61f7c1090391ac55ca386ed78e7101"
+    },
+    "web/src/main/resources/readiness/18-station-pairs.sql": {
+      "service": "web",
+      "lines": 13,
+      "sha256": "1d35322c15eca782cc974048b443eff4662a42d24067186080ea1916fe387986"
+    },
+    "web/src/main/resources/readiness/19-confirmed-overlap.sql": {
+      "service": "web",
+      "lines": 11,
+      "sha256": "f0e8995c08c8a81d4ffc43c5ac01b5fca1857feeb376f150f298f8f8599492b4"
+    },
+    "web/src/main/resources/readiness/20-shared-flights.sql": {
+      "service": "web",
+      "lines": 7,
+      "sha256": "49b061690b0a4eb03470a4926e9b46659fd6a6bd80b991847dc403f1c15d5eff"
+    },
+    "web/src/main/resources/readiness/21-ungenerated.sql": {
+      "service": "web",
+      "lines": 7,
+      "sha256": "b9258c01a36c0e49b4d566ed7c27fad51ac4a6d3b8e6cb223d4d8d7c0c0ac6c5"
+    },
+    "web/src/main/resources/readiness/22-intake-backlog.sql": {
+      "service": "web",
+      "lines": 6,
+      "sha256": "db5bb2050f778b0492a75e7ed6f7f03201721aab88aa4c6a43be8a66b8404c92"
+    },
+    "web/src/main/resources/readiness/23-unverified-stand.sql": {
+      "service": "web",
+      "lines": 6,
+      "sha256": "beecdb7b22882ac8b0554009c0c88a730e55a635499fbf329ad027cf0361569b"
+    },
+    "web/src/main/resources/readiness/24-decisions-review.sql": {
+      "service": "web",
+      "lines": 6,
+      "sha256": "f448438ef0bb032ad34b0847de58e3824a246dafffd6e8c12631b751e228cfcb"
+    },
+    "web/src/main/resources/readiness/25-unowned-gaps.sql": {
+      "service": "web",
+      "lines": 7,
+      "sha256": "8f84832112db93c1a12c9c50a507cbc9f3d1971179e54437e56faa5204c9fd61"
+    },
+    "web/src/main/resources/readiness/26-overdue-gaps.sql": {
+      "service": "web",
+      "lines": 7,
+      "sha256": "f24063718f43e1f5a6fcc393c6c177c3f9e2db7e915b1eb89e23222d41908581"
+    },
+    "web/src/main/resources/readiness/27-open-handover.sql": {
+      "service": "web",
+      "lines": 5,
+      "sha256": "2695196abc45ea35689f4b880975f4bf04070c37426509858d74a575c050e9a8"
+    },
+    "web/src/main/resources/readiness/28-shift-reconciliation.sql": {
+      "service": "web",
+      "lines": 7,
+      "sha256": "3edd7d1427b9901b3350919c16b5d9bbdcf8803633cdbd21da1e625510f828e1"
+    },
+    "web/src/main/resources/readiness/29-snapshot-register.sql": {
+      "service": "web",
+      "lines": 4,
+      "sha256": "0742b14863a245c92fc399cc2c6cb5e10f96dbee613be6981c2e667b5be38d4f"
+    },
+    "web/src/main/resources/readiness/30-reassignment.sql": {
+      "service": "web",
+      "lines": 7,
+      "sha256": "aee206bbe9fff0abb8ab1257ccd8c91679c7218192e0fcee61aa60623c5bfaf9"
+    }
+  }
+}

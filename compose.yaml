@@ -49,6 +49,9 @@ services:
       DB_USER: ingest_svc
       DB_PASSWORD: ${INGEST_DB_PASSWORD:?}
       INTAKE_TOKEN: ${INTAKE_TOKEN:?}
+      INTAKE_OPS_TOKEN: ${INTAKE_OPS_TOKEN:-}
+      INTAKE_OPS_AIRPORT: ${INTAKE_OPS_AIRPORT:-}
+      PUBLISH_MAX_ATTEMPTS: ${PUBLISH_MAX_ATTEMPTS:-0}
     ports: ["127.0.0.1:${INTAKE_PORT:-8081}:8081"]
     depends_on:
       mysql: {condition: service_healthy}

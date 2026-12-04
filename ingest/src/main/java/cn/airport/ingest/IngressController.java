@@ -13,21 +13,22 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class IngressController {
+    private final SourceReceipts receipts;
     private final byte[] expected;
     private final FlightStore store;
     private final JdbcTemplate jdbc;
 
-    public IngressController(@Value("${intake.token}") String token, FlightStore store, JdbcTemplate jdbc) {
+    public IngressController(@Value("${intake.token}") String token, FlightStore store, JdbcTemplate jdbc, SourceReceipts receipts) {
         if (token.isBlank()) throw new IllegalArgumentException("INTAKE_TOKEN is required");
         this.expected = ("Bearer " + token).getBytes(StandardCharsets.UTF_8);
         this.store = store;
         this.jdbc = jdbc;
+        this.receipts=receipts;
     }
 
     @PostMapping(value="/api/v1/acdm", consumes={"application/xml","text/xml"})
     public ResponseEntity<?> receive(HttpServletRequest request) throws IOException {
-        String header = request.getHeader("Authorization");
-        if (header == null || !MessageDigest.isEqual(expected,header.getBytes(StandardCharsets.UTF_8))) {
+        if (!authorized(request)) {
             return ResponseEntity.status(401).body(Map.of("error","AUTH_REQUIRED"));
         }
         byte[] raw = request.getInputStream().readNBytes(FlightMessage.MAX_BYTES+1);
@@ -47,6 +48,38 @@ public class IngressController {
             default -> 200;
         };
         return ResponseEntity.status(status).body(receipt);
+    }
+
+    @PostMapping(value="/api/v1/acdm/receipts",consumes="application/json")
+    public ResponseEntity<?> receipts(HttpServletRequest request,@RequestBody SourceReceipts.Manifest keys) {
+        if (!authorized(request)) return ResponseEntity.status(401).body(Map.of("error","AUTH_REQUIRED"));
+        return ResponseEntity.ok(receipts.find(keys));
+    }
+
+    private boolean authorized(HttpServletRequest request) {
+        String header=request.getHeader("Authorization");
+        return header!=null && MessageDigest.isEqual(expected,header.getBytes(StandardCharsets.UTF_8));
+    }
+
+    @PostMapping(value="/api/v1/acdm/batch",consumes="application/zip")
+    public ResponseEntity<?> receiveBatch(@RequestParam(defaultValue="preview") String mode,
+                                          HttpServletRequest request) throws IOException {
+        if (!authorized(request)) return ResponseEntity.status(401).body(Map.of("error","AUTH_REQUIRED"));
+        if (!mode.equals("preview") && !mode.equals("submit")) {
+            return ResponseEntity.badRequest().body(Map.of("error","MODE_REQUIRED"));
+        }
+        byte[] raw=request.getInputStream().readNBytes(FlightBatch.MAX_COMPRESSED+1);
+        if (raw.length>FlightBatch.MAX_COMPRESSED) {
+            return ResponseEntity.status(413).body(Map.of("error","BATCH_TOO_LARGE"));
+        }
+        try {
+            var result=FlightBatch.process(raw,mode.equals("submit"),store);
+            if (result.totals().containsKey("INVALID")) return ResponseEntity.unprocessableEntity().body(result);
+            boolean incomplete=result.totals().containsKey("CONFLICT") || result.totals().containsKey("RECEIPT_UNKNOWN");
+            return ResponseEntity.status(incomplete?207:200).body(result);
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(Map.of("error","INVALID_ARCHIVE","reason",ex.getMessage()));
+        }
     }
 
     @GetMapping("/health")

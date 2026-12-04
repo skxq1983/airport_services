@@ -17,7 +17,7 @@ public class RecoveryProbe {
         var ds=new DriverManagerDataSource(System.getenv("JDBC_URL"),System.getenv("DB_USER"),System.getenv("DB_PASSWORD"));
         var s=new Store(new JdbcTemplate(ds));
         var tx=new TransactionTemplate(new DataSourceTransactionManager(ds));
-        var projection=new FlightProcessor(s,new Eligibility(s));
+        var projection=new FlightProcessor(s,new Eligibility(s,new TravelSchedule(s)));
         assertCount(s,flight,0);
 
         tx.executeWithoutResult(status->{

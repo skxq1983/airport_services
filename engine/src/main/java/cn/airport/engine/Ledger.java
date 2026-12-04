@@ -38,6 +38,18 @@ class Ledger {
         return new LinkedHashMap<>(Map.of("shiftId",shift,"required",required,"assigned",assigned,"missing",required-assigned,
                "byRole",roles,"taskCount",summary.get("taskCount"),"cancelled",summary.get("cancelled")));
     }
+    List<Map<String,Object>> seats(String airport,String shift) {
+        return s.db.queryForList("""
+            SELECT t.task_id AS taskId,t.status AS taskStatus,sl.slot_id AS slotId,sl.role_id AS roleId,
+                   a.person_id AS personId,a.decision_id AS decisionId,a.review_reason AS reviewReason,
+                   g.owner AS followupOwner,g.offered_to AS offeredTo,t.stand AS stand,
+                   DATE_FORMAT(t.start_at,'%Y-%m-%dT%H:%i:%sZ') AS startAt,
+                   DATE_FORMAT(t.end_at,'%Y-%m-%dT%H:%i:%sZ') AS endAt,
+                   DATE_FORMAT(g.due_at,'%Y-%m-%dT%H:%i:%sZ') AS dueAt,g.reason AS followupReason
+            FROM task t JOIN slot sl ON sl.task_id=t.task_id LEFT JOIN assignment a ON a.slot_id=sl.slot_id
+            LEFT JOIN gap_followup g ON g.slot_id=sl.slot_id WHERE t.airport=? AND t.shift_id=? ORDER BY sl.slot_id
+            """,airport,shift);
+    }
     Map<String,Object> freeze(String airport,String actor,Map<String,Object> body) {
         String shift=required(body,"shiftId",32),reason=required(body,"reason",300),id=UUID.randomUUID().toString();
         var result=read(airport,shift,null);
@@ -46,13 +58,7 @@ class Ledger {
         result.put("reason",reason);
         var now=s.need("SELECT UTC_TIMESTAMP(6) AS ts");
         result.put("recordedAt",time(now,"ts").atOffset(ZoneOffset.UTC).toString());
-        result.put("seats",s.db.queryForList("""
-            SELECT t.task_id AS taskId,t.status AS taskStatus,sl.slot_id AS slotId,sl.role_id AS roleId,
-                   a.person_id AS personId,a.decision_id AS decisionId,a.review_reason AS reviewReason,
-                   g.owner AS followupOwner,g.offered_to AS offeredTo
-            FROM task t JOIN slot sl ON sl.task_id=t.task_id LEFT JOIN assignment a ON a.slot_id=sl.slot_id
-            LEFT JOIN gap_followup g ON g.slot_id=sl.slot_id WHERE t.airport=? AND t.shift_id=? ORDER BY sl.slot_id
-            """,airport,shift));
+        result.put("seats",seats(airport,shift));
         s.db.update("INSERT INTO ledger_snapshot VALUES(?,?,?,?,?,?)",id,airport,shift,now.get("ts"),actor,json.writeValueAsString(result));
         s.log(airport,actor,"LEDGER_CLOSE",shift,"清点 "+id+" "+reason.substring(0,Math.min(250,reason.length())));
         return result;

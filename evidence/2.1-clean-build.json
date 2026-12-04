@@ -1,0 +1,20 @@
+{
+  "environment": "Java 21, Maven 3.9.12, Node 24, npm 10.9.4. Offline cache; source ZIP extracted into an empty directory.",
+  "services": {
+    "ingest": {
+      "cleanBuild": "PASS",
+      "runtimeResources": 27,
+      "sha256": "15c991416a2ebeabf130cdac1dab1ec8314ab962057ec401b4069c4e374e47d4"
+    },
+    "engine": {
+      "cleanBuild": "PASS",
+      "runtimeResources": 60,
+      "sha256": "e84e79ea7051b6dcfa48f3698c08451f1602369ba6161e0084bf1f04bc39f09e"
+    },
+    "web": {
+      "cleanBuild": "PASS",
+      "runtimeResources": 70,
+      "sha256": "69cb9fe193b8731008bcff8fa3c017150c807d7f6ce08368b159d1ec5ea7f309"
+    }
+  }
+}

@@ -57,6 +57,14 @@ class ReadModel {
         result.put("nextCursor",more?cursors.encode(position.offset()+limit,position.atMillis(),scope,version):null);
         return result;
     }
+    List<Map<String,Object>> snapshots(Access.User user,String shiftId) {
+        var args=new org.springframework.jdbc.core.namedparam.MapSqlParameterSource("airport",user.airport())
+            .addValue("shift",shiftId);
+        return db.queryForList("""
+            SELECT snapshot_id AS id,operator_id AS operator,DATE_FORMAT(recorded_at,'%Y-%m-%dT%H:%i:%sZ') AS recorded
+            FROM ledger_snapshot WHERE airport=:airport AND shift_id=:shift ORDER BY recorded_at DESC,snapshot_id LIMIT 100
+            """,args);
+    }
     Map<String,Object> flights(Access.User u,Map<String,String> filters){
         var p=scope(u).addValue("day",s(filters,"operationDate")).addValue("direction",s(filters,"direction"))
             .addValue("flightId",s(filters,"flightId"));

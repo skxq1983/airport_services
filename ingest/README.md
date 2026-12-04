@@ -23,3 +23,7 @@
 通过 `GET /health` 查看数据库可用性与待发数量。以 acdm_receipt.message_id 定位输入，再按 event_id 关联 flight_event、outbox 和消费记录。outbox.state=PUBLISHED 表示已获路由确认，业务完成须与引擎消费记录及调度员确认回执分别核对。现场应设置 HTTPS、消息重放窗口、原文及隔离记录的访问范围和保留期限。
 
 Web 的航班待核清单仅查询 `acdm_review` 视图。其中包含已能归属本站航段的缺版增量、源版本冲突和消息编号冲突，返回稳定的待核标识、航段、源版本、时刻及需核对的原因。机场未明和外站冲突由接入运维按授权核对；正常网页不读取原始报文。缺失前版补齐后，等待项随接入事务退出清单。此前已按早期表结构初始化的 2.0 模拟环境可一次性应用 `db/migrations/001_dispatch_review.sql` 并补授 Web 账号对视图的 SELECT。新库直接使用 `ingest.sql`。
+
+## 2.1 接入端补充
+
+批次 XML 预检、来源回执、带摘要的事件和发布异常恢复接口见[移交与验收说明](../docs/2.1_移交与验收说明.md)。恢复演练使用 verify/delivery_retry.py 的 hold、recover 两步。

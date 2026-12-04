@@ -55,3 +55,7 @@ java -jar target/dispatch-web-2.0.0.jar
 - `GET /health` 提供进程存活状态。运行依赖通过受权航班查询和引擎查询验证。
 
 在已加载模拟人员和规则的隔离环境，可运行 `python verify/fr01-review.py --env-file .env --report verification-output/fr01-review.json`。脚本于 2026-12-04 的模拟班次创建独立航段，实际确认一个名额，再送入冲突源版本和外站冒用航段的报文。报告对比完整决定记录、时间、版本和缺额，检查 Web 待核清单及只读权限，最后撤销本次演练航段。运行时可用 `--web`、`--ingest` 指定两个 HTTP 入口。
+
+## 2.1 工作台补充
+
+人员日历、派工前核查、双人选人依据、接入值守和班次清点的真实浏览器复验入口为 verify/workbench_browser.cjs。操作步骤见[移交与验收说明](../docs/2.1_移交与验收说明.md)。

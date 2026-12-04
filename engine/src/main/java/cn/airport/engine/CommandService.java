@@ -13,7 +13,8 @@ class CommandService {
     private final Eligibility eligibility;
     private final ObjectMapper json;
     private final Ledger ledger;
-    CommandService(Store s,Eligibility eligibility,ObjectMapper json,Ledger ledger) {this.s=s;this.eligibility=eligibility;this.json=json;this.ledger=ledger;}
+    private final ShiftHandover handovers;
+    CommandService(Store s,Eligibility eligibility,ObjectMapper json,Ledger ledger,ShiftHandover handovers) {this.s=s;this.eligibility=eligibility;this.json=json;this.ledger=ledger;this.handovers=handovers;}
 
     @Transactional
     public Map<String,Object> run(String action,String airport,String operator,String key,Map<String,Object> args) {
@@ -34,6 +35,7 @@ class CommandService {
             case "handover/offer" -> handover(airport,operator,args,false);
             case "handover/accept" -> handover(airport,operator,args,true);
             case "availability" -> availability(airport,operator,args);
+            case "handover/batch" -> handovers.apply(airport,operator,args);
             case "ledger/close" -> ledger.freeze(airport,operator,args);
             default -> throw DomainError.missing();
         };

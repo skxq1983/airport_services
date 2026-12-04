@@ -1,0 +1,282 @@
+{
+  "run": "14BAC3C",
+  "checks": [
+    {
+      "case": "通行途中开始封闭，插单回绝且后项决定与历史不变",
+      "original": {
+        "slotId": "SIM-14BAC3C-LOCK:GROUND:LOAD:1",
+        "slotVersion": 2,
+        "personId": "P01",
+        "operatorId": "dispatcher",
+        "confirmedAt": "2026-12-04T10:51:09Z",
+        "decisionId": "bbaf2d32-4e85-4bf2-8255-27484e4da846"
+      },
+      "legs": [
+        {
+          "origin": "A01",
+          "destination": "A02",
+          "readyAt": "2026-12-04T00:00:00",
+          "departAt": "2026-12-04T00:00:00",
+          "arrivalAt": "2026-12-04T00:08:00",
+          "dueAt": "2026-12-04T16:12:00",
+          "travelMinutes": 8,
+          "marginMinutes": 964,
+          "condition": "常态通行"
+        },
+        {
+          "origin": "A02",
+          "destination": "A01",
+          "readyAt": "2026-12-04T16:42:00",
+          "departAt": null,
+          "arrivalAt": null,
+          "dueAt": "2026-12-04T17:00:00",
+          "travelMinutes": null,
+          "marginMinutes": null,
+          "condition": "模拟短时封闭"
+        }
+      ]
+    },
+    {
+      "case": "会使原有效分工失效的专项授权整批回滚"
+    },
+    {
+      "case": "联合试排推荐替代人选且不占名额",
+      "plan": {
+        "shift": "2026-12-04",
+        "scheduleVersion": 24,
+        "protectedSeats": 1,
+        "scanned": 1,
+        "totalOpen": 1,
+        "limited": false,
+        "proposals": [
+          {
+            "seat": {
+              "slotId": "SIM-14BAC3C-INSERT:GROUND:LOAD:1",
+              "taskId": "SIM-14BAC3C-INSERT:GROUND",
+              "roleId": "LOAD",
+              "stand": "A02",
+              "starts": "2026-12-04T16:12:00",
+              "ends": "2026-12-04T16:42:00",
+              "slotVersion": 1,
+              "taskVersion": 1
+            },
+            "person": {
+              "personId": "P02",
+              "personName": "周宁",
+              "idleMinutes": 612,
+              "reason": "在岗、资格、前后占用和双向转场均满足"
+            },
+            "reason": "按稀缺岗位优先试排，并复核当前前后转场",
+            "availableWhenChosen": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "两份班末清点可定位一条补派，保存后与当前逐名额一致",
+      "difference": {
+        "shift": "2026-12-04",
+        "from": "9d809185-83af-441f-bd42-2b0d23d3aacc",
+        "to": "19e4790d-219f-4747-9497-e48cfe79d35d",
+        "before": {
+          "required": 2,
+          "assigned": 1,
+          "missing": 1
+        },
+        "after": {
+          "required": 2,
+          "assigned": 2,
+          "missing": 0
+        },
+        "roles": [
+          {
+            "role": "LOAD",
+            "before": {
+              "required": 2,
+              "assigned": 1,
+              "missing": 1
+            },
+            "after": {
+              "required": 2,
+              "assigned": 2,
+              "missing": 0
+            },
+            "delta": {
+              "required": 0,
+              "assigned": 1,
+              "missing": -1
+            }
+          }
+        ],
+        "unchanged": 1,
+        "changed": 1,
+        "counts": {
+          "FILLED": 1
+        },
+        "rows": [
+          {
+            "slot": "SIM-14BAC3C-INSERT:GROUND:LOAD:1",
+            "task": "SIM-14BAC3C-INSERT:GROUND",
+            "role": "LOAD",
+            "kinds": [
+              "FILLED"
+            ],
+            "changes": [
+              {
+                "field": "personId",
+                "label": "保障人员",
+                "before": null,
+                "after": "P02"
+              },
+              {
+                "field": "decisionId",
+                "label": "决定编号",
+                "before": null,
+                "after": "56ed8296-00cc-4a98-af4c-47c7278b5e06"
+              }
+            ]
+          }
+        ],
+        "historicalFieldsUnavailable": []
+      }
+    },
+    {
+      "case": "人员日历按半开区间核算占用和半小时快照",
+      "bookedMinutes": 30
+    },
+    {
+      "case": "压缩报文预检、整批解析失败、重复提交、来源回执与消费记录可对账",
+      "trace": {
+        "flightId": "SIM-14BAC3C-BATCH",
+        "latest": 1,
+        "applied": 1,
+        "anchor": 1,
+        "steps": [
+          {
+            "item": {
+              "revision": 1,
+              "sourceVersion": 1,
+              "message": "M-14BAC3C",
+              "event": "669db13b-f6e5-4194-bdcd-c63f75cee447",
+              "flight": "CA6501",
+              "direction": "ARR",
+              "day": "2026-12-04",
+              "stand": "A01",
+              "state": "SCHEDULED",
+              "scheduled": "2026-12-04T20:00:00",
+              "estimated": null,
+              "received": "2026-12-04T10:51:11.345901",
+              "delivery": "PUBLISHED",
+              "attempts": 1,
+              "published": "2026-12-04T10:51:11.459549",
+              "consumed": "2026-12-04T10:51:11.467895"
+            },
+            "changes": [
+              {
+                "label": "航班号",
+                "before": null,
+                "after": "CA6501"
+              },
+              {
+                "label": "方向",
+                "before": null,
+                "after": "ARR"
+              },
+              {
+                "label": "运行日",
+                "before": null,
+                "after": "2026-12-04"
+              },
+              {
+                "label": "机位",
+                "before": null,
+                "after": "A01"
+              },
+              {
+                "label": "航班状态",
+                "before": null,
+                "after": "SCHEDULED"
+              },
+              {
+                "label": "计划时刻",
+                "before": null,
+                "after": "2026-12-04T20:00"
+              }
+            ]
+          }
+        ],
+        "before": null,
+        "tasks": [
+          {
+            "id": "SIM-14BAC3C-BATCH:GROUND",
+            "template": "GROUND",
+            "state": "ACTIVE",
+            "applied": 1,
+            "linked": true,
+            "shift": "2026-12-04",
+            "required": 1,
+            "assigned": 0
+          }
+        ],
+        "tasksLimited": false
+      },
+      "receipt": {
+        "messages": [
+          {
+            "messageId": "M-14BAC3C",
+            "disposition": "APPLIED",
+            "flightId": "SIM-14BAC3C-BATCH",
+            "legRevision": 1,
+            "eventId": "669db13b-f6e5-4194-bdcd-c63f75cee447",
+            "publication": "PUBLISHED",
+            "receivedAt": "2026-12-04T10:51:11.343993",
+            "publishedAt": "2026-12-04T10:51:11.459549",
+            "consumedAt": "2026-12-04T10:51:11.467895"
+          }
+        ],
+        "totals": {
+          "APPLIED": 1
+        }
+      }
+    },
+    {
+      "case": "并列候选解释与实时判定一致",
+      "people": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "case": "接入值守可按航段核对统计与时效",
+      "timing": {
+        "samples": 1,
+        "medianMs": 121,
+        "p95Ms": 121,
+        "maximumMs": 121,
+        "clockDisagreement": 0
+      }
+    },
+    {
+      "case": "多名额交接整批回滚、原责任保护、撤回与本人幂等接班",
+      "receipt": {
+        "action": "ACCEPT",
+        "version": 34,
+        "items": [
+          {
+            "slot": "SIM-14BAC3C-GAP2:GROUND:LOAD:1",
+            "beforeOwner": "dispatcher",
+            "owner": "relief",
+            "offeredTo": null
+          },
+          {
+            "slot": "SIM-14BAC3C-BATCH:GROUND:LOAD:1",
+            "beforeOwner": "dispatcher",
+            "owner": "relief",
+            "offeredTo": null
+          }
+        ],
+        "shift": "2026-12-04"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "flight": "SIM-RCV-945517F55D2C",
+  "message": "M-SIM-RCV-945517F55D2C",
+  "sha256": "abe6505397b42efb37450b3653fb80a8ff2af0ae53d3fe50a41e1d6d07cca226",
+  "held": {
+    "event": "e906bc60-090c-42e7-9e6d-6f4d3035e028",
+    "flight": "SIM-RCV-945517F55D2C",
+    "revision": 1,
+    "state": "HELD",
+    "attempts": 1,
+    "nextAttempt": "2026-12-04T10:44:26.997962",
+    "lastFailure": "AmqpConnectException",
+    "published": null
+  },
+  "retry": {
+    "request": "7ff0da299c5c414da34e8456a9c7a135",
+    "event": "e906bc60-090c-42e7-9e6d-6f4d3035e028",
+    "oldState": "HELD",
+    "attempts": 1,
+    "accepted": "2026-12-04T10:45:35.234038"
+  },
+  "completed": {
+    "messageId": "M-SIM-RCV-945517F55D2C",
+    "disposition": "APPLIED",
+    "flightId": "SIM-RCV-945517F55D2C",
+    "legRevision": 1,
+    "eventId": "e906bc60-090c-42e7-9e6d-6f4d3035e028",
+    "publication": "PUBLISHED",
+    "receivedAt": "2026-12-04T10:44:24.702927",
+    "publishedAt": "2026-12-04T10:45:35.631006",
+    "consumedAt": "2026-12-04T10:45:35.841992"
+  }
+}
